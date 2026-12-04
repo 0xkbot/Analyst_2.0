@@ -1,0 +1,37 @@
+// Detect It Easy: detection rule file
+
+// Rich 头被抹掉的 MSVC 映像（Cobalt Strike beacon 一类常见）。主库 _Microsoft.6.sg 只凭 Rich 头报 Microsoft Linker，
+// Rich 头没了就什么都不报；这里只在主库没报链接器时补报，依据 PE 自身结构：
+//   可选头链接器主版本 14（VS2015 起的 link.exe）、没有 Rich 头、不是 .NET 映像（C# / VB.NET 编译器写 8.0 / 11.0 / 48.0）、
+//   DOS 头不是 lld 的最小头（lld 同样写 14.0，由 compiler_LLVM_MinGW 等规则认领），
+//   并且有 link.exe 独有的痕迹：调试目录里的 VC_FEATURE 或 POGO 记录（link.exe 默认写出，lld 与 GNU ld 不写），
+//   或导入 MSVC 运行库 vcruntime* / msvcp*（UCRT 的 api-ms-win-crt 与 ucrtbase 是 MinGW 也会导入的系统库，不算）。
+// 只有版本号 14 不足以认定：其它工具或手工构造的 PE 也可能写 14.0。调试目录与运行库导入都去掉的映像认不出。
+// beacon 常把 DOS 头改写成反射加载引导代码，所以不比对 DOS 头本身。
+
+meta("linker", "Microsoft Linker");
+
+function detect() {
+    if (_getNumberOfResults("linker") || PE.isRichSignaturePresent() || PE.isNet()) {
+        return result();
+    }
+    if (PE.getMajorLinkerVersion() != 14) {
+        return result();
+    }
+    if (PE.compare("'MZ'7800010000000400000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000078000000")) {
+        return result();
+    }
+    var linkTrace = PE.isLibraryPresentExp(/^(vcruntime|msvcp)\d/i);
+    for (var i = 0; i < PE.getNumberOfDebugDataRecords() && !linkTrace; i++) {
+        var type = PE.getDebugDataType(i);
+        linkTrace = type == "VC_FEATURE" || type == "POGO";
+    }
+    if (!linkTrace) {
+        return result();
+    }
+    var minor = PE.getMinorLinkerVersion();
+    sVersion = "14." + (minor < 10 ? "0" : "") + minor;
+    sOptions = "no Rich";
+    bDetected = true;
+    return result();
+}

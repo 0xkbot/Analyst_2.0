@@ -1,0 +1,12 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+
+meta("protector", "Goliath");
+
+function detect() {
+    if (PE.isSectionNamePresent(".GOLIATH") && PE.isNetObjectPresent("ObfuscatedByGoliath")) {
+        bDetected = true;
+    }
+
+    return result();
+}

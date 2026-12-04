@@ -1,0 +1,45 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+
+meta("library", "SDL");
+
+function getSDLVersion() {
+    var sResult = "";
+    var nStrings = ELF.getSectionNumber(".dynstr");
+    var nSection = ELF.getSectionNumber(".dynamic");
+    if (nStrings != -1 && nSection != -1) {
+        nStrings = ELF.getSectionFileOffset(nStrings);
+        var b64 = ELF.readByte(4) == 2, bBE = ELF.readByte(5) == 2, nEntrySize = b64 ? 16 : 8;
+        var nEnd = ELF.getSectionFileOffset(nSection) + ELF.getSectionFileSize(nSection);
+
+        // DT_NEEDED / DT_SONAME entries
+        for (var nEntry = ELF.getSectionFileOffset(nSection); nEntry + nEntrySize <= nEnd; nEntry += nEntrySize) {
+            var nTag = b64 ? ELF.read_uint64(nEntry, bBE) : ELF.read_uint32(nEntry, bBE);
+            if (nTag == 0) {
+                break;
+            }
+            if (nTag == 1 || nTag == 14) {
+                var sSDLVersion = ELF.getString(nStrings + (b64 ? ELF.read_uint64(nEntry + 8, bBE) : ELF.read_uint32(nEntry + 4, bBE)));
+                var aVersion = sSDLVersion.match(/^libSDL-(.*).so/);
+                if (aVersion) {
+                    sResult = aVersion[1];
+                    break;
+                }
+            }
+        }
+    }
+
+    return sResult;
+}
+
+function detect() {
+    if (ELF.isStringInTablePresent(".dynstr", "SDL_Init")) {
+        bDetected = true;
+    }
+
+    if (bDetected) {
+        sVersion = getSDLVersion();
+    }
+
+    return result();
+}

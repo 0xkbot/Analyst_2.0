@@ -1,0 +1,18 @@
+// Detect It Easy: detection rule file
+
+// Windows Installer database: the root directory entry carries CLSID {000C1084-0000-0000-C000-000000000046}.
+// The main database's MSI rule only accepts CFBF 4.62; MSI packages are commonly written as CFBF 3.62.
+// The header gives the sector shift (0x1E) and the first directory sector (0x30); the root entry is
+// the first 128-byte entry of that sector and its CLSID sits at +0x50.
+
+meta("Installer", "Microsoft Installer");
+
+function detect() {
+    var nRootEntryOffset = (CFBF.readDword(0x30) + 1) * (1 << CFBF.readWord(0x1E));
+
+    if (CFBF.compare("84100C0000000000C000000000000046", nRootEntryOffset + 0x50)) {
+        bDetected = true;
+    }
+
+    return result();
+}

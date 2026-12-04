@@ -1,0 +1,776 @@
+{
+  "schema": 1,
+  "source": {
+    "hive_sha256": "db6240d9a436ae5ff6de1011a3015adbc7c794882dc0f6dbbeb96e421a35290a",
+    "control_set": 1,
+    "providers": [
+      "Microsoft Primitive Provider"
+    ],
+    "projection": "selected UM providers and their local context registrations",
+    "url": "https://sogen.dev/root.zip"
+  },
+  "keys": {
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Providers\\Microsoft Primitive Provider\\UM": {
+      "Image": {
+        "type": 1,
+        "data": "6200630072007900700074007000720069006d006900740069007600650073002e0064006c006c000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Providers\\Microsoft Primitive Provider\\UM\\00000001": {
+      "": {
+        "type": 1,
+        "data": "430052005900500054005f004300490050004800450052005f0049004e0054004500520046004100430045000000"
+      },
+      "Flags": {
+        "type": 4,
+        "data": "01000000"
+      },
+      "Functions": {
+        "type": 7,
+        "data": "41004500530000003300440045005300000033004400450053005f0031003100320000005800540053002d00410045005300000044004500530058000000440045005300000052004300320000005200430034000000430048004100430048004100320030005f0050004f004c005900310033003000350000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Providers\\Microsoft Primitive Provider\\UM\\00000002": {
+      "": {
+        "type": 1,
+        "data": "430052005900500054005f0048004100530048005f0049004e0054004500520046004100430045000000"
+      },
+      "Flags": {
+        "type": 4,
+        "data": "01000000"
+      },
+      "Functions": {
+        "type": 7,
+        "data": "530048004100320035003600000053004800410033003800340000005300480041003500310032000000530048004100310000004d004400350000004d004400340000004d004400320000004100450053002d0047004d004100430000004100450053002d0043004d0041004300000053004800410033002d00320035003600000053004800410033002d00330038003400000053004800410033002d00350031003200000043005300480041004b004500310032003800000043005300480041004b00450032003500360000004b004d004100430031003200380000004b004d004100430032003500360000005300480041004b00450031003200380000005300480041004b00450032003500360000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Providers\\Microsoft Primitive Provider\\UM\\00000003": {
+      "": {
+        "type": 1,
+        "data": "430052005900500054005f004100530059004d004d00450054005200490043005f0045004e004300520059005000540049004f004e005f0049004e0054004500520046004100430045000000"
+      },
+      "Flags": {
+        "type": 4,
+        "data": "01000000"
+      },
+      "Functions": {
+        "type": 7,
+        "data": "52005300410000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Providers\\Microsoft Primitive Provider\\UM\\00000004": {
+      "": {
+        "type": 1,
+        "data": "430052005900500054005f005300450043005200450054005f00410047005200450045004d0045004e0054005f0049004e0054004500520046004100430045000000"
+      },
+      "Flags": {
+        "type": 4,
+        "data": "01000000"
+      },
+      "Functions": {
+        "type": 7,
+        "data": "44004800000045004300440048005f005000320035003600000045004300440048005f005000330038003400000045004300440048005f0050003500320031000000450043004400480000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Providers\\Microsoft Primitive Provider\\UM\\00000005": {
+      "": {
+        "type": 1,
+        "data": "430052005900500054005f005300490047004e00410054005500520045005f0049004e0054004500520046004100430045000000"
+      },
+      "Flags": {
+        "type": 4,
+        "data": "01000000"
+      },
+      "Functions": {
+        "type": 7,
+        "data": "5200530041005f005300490047004e000000450043004400530041005f0050003200350036000000450043004400530041005f0050003300380034000000450043004400530041005f005000350032003100000045004300440053004100000044005300410000004d004c002d00440053004100000043006f006d0070006f0073006900740065002d004d004c002d0044005300410000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Providers\\Microsoft Primitive Provider\\UM\\00000006": {
+      "": {
+        "type": 1,
+        "data": "430052005900500054005f0052004e0047005f0049004e0054004500520046004100430045000000"
+      },
+      "Flags": {
+        "type": 4,
+        "data": "01000000"
+      },
+      "Functions": {
+        "type": 7,
+        "data": "52004e0047000000460049005000530031003800360044005300410052004e00470000004400550041004c004500430052004e00470000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Providers\\Microsoft Primitive Provider\\UM\\00000007": {
+      "": {
+        "type": 1,
+        "data": "430052005900500054005f004b00450059005f00440045005200490056004100540049004f004e005f0049004e0054004500520046004100430045000000"
+      },
+      "Flags": {
+        "type": 4,
+        "data": "01000000"
+      },
+      "Functions": {
+        "type": 7,
+        "data": "530050003800300030005f003100300038005f004300540052005f0048004d00410043000000530050003800300030005f003500360041005f0043004f004e004300410054000000500042004b00440046003200000043004100500049005f004b0044004600000054004c00530031005f0031005f004b0044004600000054004c00530031005f0032005f004b0044004600000048004b004400460000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Providers\\Microsoft Primitive Provider\\UM\\00000008": {
+      "": {
+        "type": 1,
+        "data": "430052005900500054005f004b00450059005f0045004e00430041005000530055004c004100540049004f004e005f0049004e0054004500520046004100430045000000"
+      },
+      "Flags": {
+        "type": 4,
+        "data": "01000000"
+      },
+      "Functions": {
+        "type": 7,
+        "data": "4d004c002d004b0045004d00000043006f006d0070006f0073006900740065002d004d004c002d004b0045004d0000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000001\\3DES": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000001\\3DES\\Properties": {
+      "KeyLength": {
+        "type": 3,
+        "data": "80000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000001\\3DES_112": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000001\\3DES_112\\Properties": {
+      "KeyLength": {
+        "type": 3,
+        "data": "70000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000001\\AES": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000001\\AES\\Properties": {
+      "KeyLength": {
+        "type": 3,
+        "data": "80000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000001\\CHACHA20_POLY1305": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000001\\DES": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000001\\DES\\Properties": {
+      "KeyLength": {
+        "type": 3,
+        "data": "80000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000001\\DESX": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000001\\DESX\\Properties": {
+      "KeyLength": {
+        "type": 3,
+        "data": "80000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000001\\RC2": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000001\\RC2\\Properties": {
+      "KeyLength": {
+        "type": 3,
+        "data": "80000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000001\\RC4": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000001\\RC4\\Properties": {
+      "KeyLength": {
+        "type": 3,
+        "data": "80000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000001\\XTS-AES": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000002\\AES-CMAC": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000002\\AES-GMAC": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000002\\CSHAKE128": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000002\\CSHAKE256": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000002\\KMAC128": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000002\\KMAC256": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000002\\MD2": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000002\\MD4": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000002\\MD5": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000002\\SHA1": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000002\\SHA256": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000002\\SHA3-256": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000002\\SHA3-384": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000002\\SHA3-512": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000002\\SHA384": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000002\\SHA512": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000002\\SHAKE128": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000002\\SHAKE256": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000003\\RSA": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000003\\RSA\\Properties": {
+      "KeyLength": {
+        "type": 3,
+        "data": "00040000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000004\\DH": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000004\\DH\\Properties": {
+      "KeyLength": {
+        "type": 3,
+        "data": "00040000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000004\\ECDH": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000004\\ECDH_P256": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000004\\ECDH_P256\\Properties": {
+      "KeyLength": {
+        "type": 3,
+        "data": "00010000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000004\\ECDH_P384": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000004\\ECDH_P384\\Properties": {
+      "KeyLength": {
+        "type": 3,
+        "data": "80010000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000004\\ECDH_P521": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000004\\ECDH_P521\\Properties": {
+      "KeyLength": {
+        "type": 3,
+        "data": "09020000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000005\\Composite-ML-DSA": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000005\\DSA": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000005\\DSA\\Properties": {
+      "KeyLength": {
+        "type": 3,
+        "data": "00040000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000005\\ECDSA": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000005\\ECDSA_P256": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000005\\ECDSA_P256\\Properties": {
+      "KeyLength": {
+        "type": 3,
+        "data": "00010000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000005\\ECDSA_P384": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000005\\ECDSA_P384\\Properties": {
+      "KeyLength": {
+        "type": 3,
+        "data": "80010000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000005\\ECDSA_P521": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000005\\ECDSA_P521\\Properties": {
+      "KeyLength": {
+        "type": 3,
+        "data": "09020000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000005\\ML-DSA": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000005\\RSA_SIGN": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000005\\RSA_SIGN\\Properties": {
+      "KeyLength": {
+        "type": 3,
+        "data": "00040000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000006\\DUALECRNG": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000006\\FIPS186DSARNG": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000006\\RNG": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000007\\CAPI_KDF": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000007\\HKDF": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000007\\PBKDF2": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000007\\SP800_108_CTR_HMAC": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000007\\SP800_56A_CONCAT": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000007\\TLS1_1_KDF": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000007\\TLS1_2_KDF": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000008\\Composite-ML-KEM": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\Default\\00000008\\ML-KEM": {
+      "Flags": {
+        "type": 4,
+        "data": "00000000"
+      },
+      "Providers": {
+        "type": 7,
+        "data": "4d006900630072006f0073006f006600740020005000720069006d00690074006900760065002000500072006f007600690064006500720000000000"
+      }
+    },
+    "\\registry\\machine\\system\\currentcontrolset\\control\\cryptography\\Configuration\\Local\\SSL": {
+      "Flags": {
+        "type": 4,
+        "data": "01000000"
+      }
+    }
+  }
+}

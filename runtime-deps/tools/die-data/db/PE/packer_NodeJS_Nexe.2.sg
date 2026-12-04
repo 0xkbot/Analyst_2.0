@@ -1,0 +1,17 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+
+// https://github.com/nexe/nexe
+meta("packer", "nexe");
+
+function detect() {
+    if (!PE.isExportFunctionPresent("napi_wrap"))
+        return;
+
+    // Has overlay at all; nexe footer: '<nexe~~sentinel>' + code size + bundle size (2 doubles) at end of file
+    bDetected = PE.isOverlayPresent() && PE.getOverlaySize() >= 0x100 && PE.compare("'<nexe~~sentinel>'", PE.getSize() - 32);
+
+    sLang = "JavaScript";
+
+    return result();
+}

@@ -1,0 +1,34 @@
+// Detect It Easy: detection rule file
+
+// 静态链接的 LibTomCrypt（含经 LTM_DESC 一并链入的 LibTomMath）。静态链接只带入用到的目标文件，依次看库自带的固定文本：
+//   crypt.c 的构建信息 "LibTomCrypt 1.18.2 (www.libtom.net)"（引用了 crypt_build_settings 才有，可取版本号）；
+//   crypt_argchk.c 的 "LTC_ARGCHK '%s' failure on line %d of file %s"（默认 ARGTYPE 0 下几乎每个公开函数都做参数检查，用了任何算法都会链入）；
+//   error_to_string.c 的错误文字 "Non-fatal 'no-operation' requested."（调用了 error_to_string 才有）。
+// 数学描述符名 "LibTomMath" 属于 LibTomMath，单独使用 LibTomMath 的程序也有，不作依据；
+// 关掉参数检查且不调用版本与错误文字函数的构建（如 Cobalt Strike beacon）因此认不出。只扫 .rdata 前 16 MB。
+
+meta("library", "LibTomCrypt");
+
+function detect() {
+    var section = PE.section[".rdata"];
+    if (!section) {
+        return result();
+    }
+    var size = Math.min(section.FileSize, 0x1000000);
+    var offset = PE.findString(section.FileOffset, size, "LibTomCrypt ");
+    if (offset != -1) {
+        var match = /^LibTomCrypt (\d+\.\d+(?:\.\d+)?)/.exec(PE.getString(offset, 32));
+        if (match) {
+            sVersion = match[1];
+            bDetected = true;
+        }
+    }
+    if (!bDetected && (PE.findString(section.FileOffset, size, "LTC_ARGCHK '") != -1 ||
+                       PE.findString(section.FileOffset, size, "Non-fatal 'no-operation' requested.") != -1)) {
+        bDetected = true;
+    }
+    if (bDetected) {
+        sOptions = "static";
+    }
+    return result();
+}

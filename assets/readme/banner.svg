@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
+  <title id="title">Analyst 2.0</title>
+  <desc id="desc">本地 AI 恶意样本分析框架</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#161436"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#4f46e5"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#6366f1" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="280" rx="18" fill="url(#background)"/>
+  <ellipse cx="990" cy="140" rx="300" ry="220" fill="url(#glow)"/>
+  <rect x="64" y="83" width="108" height="108" rx="28" fill="url(#brand)"/>
+  <path d="M118 106 145 116v22c0 19-11 31-27 39-16-8-27-20-27-39v-22Z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="m106 139 8 8 17-19" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="207" y="137" fill="#f8fafc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="62" font-weight="700" letter-spacing="-2">Analyst 2.0</text>
+  <text x="210" y="181" fill="#a5b4fc" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25">本地 AI 恶意样本分析框架</text>
+  <g fill="none" stroke="#818cf8" stroke-width="1.5" stroke-opacity=".35">
+    <path d="m865 140 95-63 100 63-100 63Z"/>
+    <path d="M865 140h195M960 77v126M1060 140l73-63M1060 140l73 63"/>
+  </g>
+  <g fill="#171b38" stroke="#818cf8" stroke-width="1.5">
+    <circle cx="865" cy="140" r="12"/>
+    <circle cx="960" cy="77" r="10"/>
+    <circle cx="960" cy="203" r="10"/>
+    <circle cx="1060" cy="140" r="16" fill="#4f46e5"/>
+    <circle cx="1133" cy="77" r="7"/>
+    <circle cx="1133" cy="203" r="7"/>
+  </g>
+  <circle cx="1060" cy="140" r="5" fill="#e0e7ff"/>
+</svg>

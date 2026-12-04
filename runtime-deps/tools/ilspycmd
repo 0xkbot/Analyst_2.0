@@ -1,0 +1,9 @@
+#!/bin/sh
+# ilspycmd：dotnet tool 的 apphost shim（net10.0），运行时用本目录自持的那一份，不碰宿主 dotnet。
+# 调用方（units/dotnet）的 env 没有 PATH，而 ILSpy 解析 .NET Core 引用时要顺着 PATH 找 dotnet 可执行文件
+# （PATH 缺失时它在 FindDotNetExeDirectory 直接 NullReferenceException），所以这里把自持运行时同时写进 DOTNET_ROOT 与 PATH。
+tools_dir="${0%/*}"
+DOTNET_ROOT="$tools_dir/dotnet-runtime"
+PATH="$DOTNET_ROOT"
+export DOTNET_ROOT PATH
+exec "$tools_dir/ilspy-data/ilspycmd" "$@"

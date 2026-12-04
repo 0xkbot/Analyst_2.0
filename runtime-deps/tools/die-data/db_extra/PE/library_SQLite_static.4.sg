@@ -1,0 +1,24 @@
+// Detect It Easy: detection rule file
+
+// 静态链接的 SQLite（amalgamation 是单个目标文件，整体链入）。主库 library_sqlite 只看导入表与导出表。
+// 要求文件头魔数与引擎内部错误串同时出现：只自己解析数据库文件头、运行时按名字取 sqlite3_* 的窃密程序只有前者。
+// 只扫 .rdata 前 16 MB。
+
+meta("library", "SQLite");
+
+function detect() {
+    if (PE.isLibraryPresentExp(/sqlite/i)) {
+        return result();
+    }
+    var section = PE.section[".rdata"];
+    if (!section) {
+        return result();
+    }
+    var size = Math.min(section.FileSize, 0x1000000);
+    if (PE.findString(section.FileOffset, size, "SQLite format 3") != -1 &&
+        PE.findString(section.FileOffset, size, "database disk image is malformed") != -1) {
+        sOptions = "static";
+        bDetected = true;
+    }
+    return result();
+}

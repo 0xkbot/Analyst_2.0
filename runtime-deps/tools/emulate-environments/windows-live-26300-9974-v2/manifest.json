@@ -1,0 +1,1127 @@
+{
+  "schema": 1,
+  "source": {
+    "kind": "live Windows guest capture over existing reverse connection",
+    "archive_sha256": "99a8058962dc8203acba6eda48648f42318b2d67bca1217c81ef4cb7df881259",
+    "capture_manifest_sha256": "c31b9917a0731119f408ec3e0404c7f41dac7dee2a8653078ef54c210488929c",
+    "os_caption": "Microsoft Windows 11 Pro",
+    "build": "26300",
+    "ubr": 9974,
+    "captured_utc": "2026-11-18T17:47:59.3717432Z"
+  },
+  "windows_version": [
+    10,
+    0,
+    26300
+  ],
+  "registry_mode": "replace",
+  "nls": {
+    "ansi": 1252,
+    "oem": 437
+  },
+  "dlls": {
+    "x86": {
+      "advapi32": {
+        "file": "x86/advapi32.dll",
+        "size": 555376,
+        "sha256": "51b8238086f003a52c93e61b49779639717312f5851c9ac72dbe556620127850",
+        "source": "C:\\Windows\\SysWOW64\\advapi32.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "bcrypt": {
+        "file": "x86/bcrypt.dll",
+        "size": 125496,
+        "sha256": "97993604ed710cf7b44f2e45d3d31bc3a595924c87638e329bc2b223b8d8bf3c",
+        "source": "C:\\Windows\\SysWOW64\\bcrypt.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "bcryptprimitives": {
+        "file": "x86/bcryptprimitives.dll",
+        "size": 515720,
+        "sha256": "0fc0b82d0a15d14ab5d0cb4dd79972bcfad5615415a74c8f3886fe3984aca801",
+        "source": "C:\\Windows\\SysWOW64\\bcryptprimitives.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "cabinet": {
+        "file": "x86/cabinet.dll",
+        "size": 138608,
+        "sha256": "2554a044a357f1f51c80c975db8e74b5679886f4408787b40c94c191bac7f754",
+        "source": "C:\\Windows\\SysWOW64\\cabinet.dll",
+        "version": "5.00 (WinBuild.160101.0800)"
+      },
+      "cfgmgr32": {
+        "file": "x86/cfgmgr32.dll",
+        "size": 264640,
+        "sha256": "e2ba4f9f660d07f2c0386ed55c343b6f6bb6a35ace76cb9bf414b71d6d7f90fb",
+        "source": "C:\\Windows\\SysWOW64\\cfgmgr32.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "combase": {
+        "file": "x86/combase.dll",
+        "size": 2762224,
+        "sha256": "089490003daa84ea3949a6b10f6f219209bb58f3bd2395276f50d4cc664d9892",
+        "source": "C:\\Windows\\SysWOW64\\combase.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "comctl32": {
+        "file": "x86/comctl32.dll",
+        "size": 584664,
+        "sha256": "edcc46516586b3a11ba583d0a1e288a081d48db00361c28dfbcb5177e5ba7b9c",
+        "source": "C:\\Windows\\SysWOW64\\comctl32.dll",
+        "version": "5.82 (WinBuild.160101.0800)"
+      },
+      "comdlg32": {
+        "file": "x86/comdlg32.dll",
+        "size": 730112,
+        "sha256": "05ccde0c82215917eee02b4c162ea4184ee99fae105251604d355d638b2d9bf8",
+        "source": "C:\\Windows\\SysWOW64\\comdlg32.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "crypt32": {
+        "file": "x86/crypt32.dll",
+        "size": 1114944,
+        "sha256": "0111bf6247d9f0c8a4d1700841795d02bccce66e2c28ffdd7290b07e18c7c80d",
+        "source": "C:\\Windows\\SysWOW64\\crypt32.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "cryptbase": {
+        "file": "x86/cryptbase.dll",
+        "size": 43296,
+        "sha256": "2ca04ba1a96bd0f7e8084add53048b2a414d4201ed7fe55c82ea8fb6bdaeb5ba",
+        "source": "C:\\Windows\\SysWOW64\\cryptbase.dll",
+        "version": "10.0.26100.9711 (WinBuild.160101.0800)"
+      },
+      "cryptsp": {
+        "file": "x86/cryptsp.dll",
+        "size": 87536,
+        "sha256": "75e758b92512a54f41a2412e47dc0fff0d4a0e05cf67fe62bcb5a85add45eb3f",
+        "source": "C:\\Windows\\SysWOW64\\cryptsp.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "davhlpr": {
+        "file": "x86/davhlpr.dll",
+        "size": 22528,
+        "sha256": "e1def2ae02d07b5febfeba8c305d30866ec000d78bc183f3151a2ce92cc9c43b",
+        "source": "C:\\Windows\\SysWOW64\\davhlpr.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "dbgcore": {
+        "file": "x86/dbgcore.dll",
+        "size": 179712,
+        "sha256": "182878fb817f04a26ae1440e91df6d745b8ec150712f9898b24559abdd872c02",
+        "source": "C:\\Windows\\SysWOW64\\dbgcore.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "dbghelp": {
+        "file": "x86/dbghelp.dll",
+        "size": 1894776,
+        "sha256": "3a3caa3271eddeb34b49d63afba89f115e89c3d0e8c0d1f1b0b1167c07a0dcbf",
+        "source": "C:\\Windows\\SysWOW64\\dbghelp.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "devrtl": {
+        "file": "x86/devrtl.dll",
+        "size": 58368,
+        "sha256": "d39b559353565be0cf599e2715f293c09d5bb3abd62519b24d4ec1955e9f418a",
+        "source": "C:\\Windows\\SysWOW64\\devrtl.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "dfscli": {
+        "file": "x86/dfscli.dll",
+        "size": 45568,
+        "sha256": "a277c1db43ce8110c4d24a9c0a729ad820d9a47e9fbb07bd20c550125ace120b",
+        "source": "C:\\Windows\\SysWOW64\\dfscli.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "dpapi": {
+        "file": "x86/dpapi.dll",
+        "size": 13824,
+        "sha256": "14da01c7e0fcf3dad64899f5cf6e130839ac034ce43a4095577e2ac98e23683f",
+        "source": "C:\\Windows\\SysWOW64\\dpapi.dll",
+        "version": "10.0.26100.8521 (WinBuild.160101.0800)"
+      },
+      "dsreg": {
+        "file": "x86/dsreg.dll",
+        "size": 1349888,
+        "sha256": "35f9d499f0899ecb9f62f813f9a914c8c2c98fd5e2390d5ed8d9b7d6ad4f32fc",
+        "source": "C:\\Windows\\SysWOW64\\dsreg.dll",
+        "version": "10.0.26100.9278 (WinBuild.160101.0800)"
+      },
+      "dsrole": {
+        "file": "x86/dsrole.dll",
+        "size": 26328,
+        "sha256": "2879dd95bd4793f97a1b403aef65bf0c4d6d97671b82931ff2087bb04e25ca71",
+        "source": "C:\\Windows\\SysWOW64\\dsrole.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "gdi32": {
+        "file": "x86/gdi32.dll",
+        "size": 132352,
+        "sha256": "7c3cb17bc41a00e5167a82aef67d0da4a09e73e6deba9addcdc8b20a90b5186c",
+        "source": "C:\\Windows\\SysWOW64\\gdi32.dll",
+        "version": "10.0.26100.8521 (WinBuild.160101.0800)"
+      },
+      "gdi32full": {
+        "file": "x86/gdi32full.dll",
+        "size": 972200,
+        "sha256": "cdf79d3c6c3aaf96db81f8226e6172ff4308a8d480b0ffd339888e13b350b0b9",
+        "source": "C:\\Windows\\SysWOW64\\gdi32full.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "imagehlp": {
+        "file": "x86/imagehlp.dll",
+        "size": 102864,
+        "sha256": "4d46df4b5618698cd5aeeb872e390c82e0288ce5255b3d5a6622f196a9e3cf47",
+        "source": "C:\\Windows\\SysWOW64\\imagehlp.dll",
+        "version": "10.0.26100.4202 (WinBuild.160101.0800)"
+      },
+      "iphlpapi": {
+        "file": "x86/iphlpapi.dll",
+        "size": 159952,
+        "sha256": "7fb07d42c78ff95308c3a976c4bdf5128cc113735db093cc15e7a8d9d34fba8c",
+        "source": "C:\\Windows\\SysWOW64\\iphlpapi.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "joinutil": {
+        "file": "x86/joinutil.dll",
+        "size": 165376,
+        "sha256": "3513277d977b21804aad284c281fa2b4b5e8271f65886b53b3e5c7240aacf738",
+        "source": "C:\\Windows\\SysWOW64\\joinutil.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "kernel32": {
+        "file": "x86/kernel32.dll",
+        "size": 707728,
+        "sha256": "fc243c1c0aeb92176d5fa5cf1a8c13f42ebd4a7ca91a7bb3bc18bf4e17eb43e1",
+        "source": "C:\\Windows\\SysWOW64\\kernel32.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "kernelbase": {
+        "file": "x86/kernelbase.dll",
+        "size": 3028072,
+        "sha256": "06a189243165da33d22b67f0a1b22e48bb65b969848af145db3cbbf9c088240c",
+        "source": "C:\\Windows\\SysWOW64\\kernelbase.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "logoncli": {
+        "file": "x86/logoncli.dll",
+        "size": 223936,
+        "sha256": "a45bfbb62122d44d8ae4a13841741f64b529b8fbd2dd25a16390b3eab90dc804",
+        "source": "C:\\Windows\\SysWOW64\\logoncli.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "lz32": {
+        "file": "x86/lz32.dll",
+        "size": 2560,
+        "sha256": "b849be0f6bc8022cf9ecfb93e549c7539282d452f951a801d756b16eb6168b69",
+        "source": "C:\\Windows\\SysWOW64\\lz32.dll",
+        "version": "5.00 (WinBuild.160101.0800)"
+      },
+      "mpr": {
+        "file": "x86/mpr.dll",
+        "size": 111472,
+        "sha256": "259a2d81f7fcff7807b808e45097a29adfe1d8c3c9a3c418496835f1f2406633",
+        "source": "C:\\Windows\\SysWOW64\\mpr.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "msvbvm60": {
+        "file": "x86/msvbvm60.dll",
+        "size": 1436032,
+        "sha256": "898288bd3b21d0e7d5f406df2e0b69a5bbfa4f241baf29a2cdf8a3cf4d4619f2",
+        "source": "C:\\Windows\\SysWOW64\\msvbvm60.dll",
+        "version": "6.00.9848"
+      },
+      "msvcrt": {
+        "file": "x86/msvcrt.dll",
+        "size": 826784,
+        "sha256": "ee42755429a48f9101d014bfb0e6b9a8c639d28eebe954db928476d38271fc63",
+        "source": "C:\\Windows\\SysWOW64\\msvcrt.dll",
+        "version": "7.0.26100.9711 (WinBuild.160101.0800)"
+      },
+      "mswsock": {
+        "file": "x86/mswsock.dll",
+        "size": 345928,
+        "sha256": "b6d954cb39848cc025ffda16eee01226de760e9bf1d34b81c7366f0ca26ccd3e",
+        "source": "C:\\Windows\\SysWOW64\\mswsock.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "ncrypt": {
+        "file": "x86/ncrypt.dll",
+        "size": 168288,
+        "sha256": "cea67f7107d1dd3cf09f3cc5158e6a11bba553c72189f581ad9ef7abd0e1eb7c",
+        "source": "C:\\Windows\\SysWOW64\\ncrypt.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "netapi32": {
+        "file": "x86/netapi32.dll",
+        "size": 75992,
+        "sha256": "08dfca756b46dcbdfd017f415e7027e13c42d4c6d13a6bca41045034b9e093e2",
+        "source": "C:\\Windows\\SysWOW64\\netapi32.dll",
+        "version": "10.0.26100.7019 (WinBuild.160101.0800)"
+      },
+      "netjoin": {
+        "file": "x86/netjoin.dll",
+        "size": 158720,
+        "sha256": "aee46ce707de6a0ec5e34c675a054b49dc6bb46d80ef38909da80684b620a398",
+        "source": "C:\\Windows\\SysWOW64\\netjoin.dll",
+        "version": "10.0.26100.3037 (WinBuild.160101.0800)"
+      },
+      "netprovfw": {
+        "file": "x86/netprovfw.dll",
+        "size": 55296,
+        "sha256": "a91c2e80ede5ccac685b84d79e67132ea3fd68729ab5e7654bf66df9dd97bb29",
+        "source": "C:\\Windows\\SysWOW64\\netprovfw.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "netutils": {
+        "file": "x86/netutils.dll",
+        "size": 39328,
+        "sha256": "d2061569cac8e61d66db7fde9cb2d93797a211eea562bc7bfb4be4bc00fb00bf",
+        "source": "C:\\Windows\\SysWOW64\\netutils.dll",
+        "version": "10.0.26100.1882 (WinBuild.160101.0800)"
+      },
+      "ntdll": {
+        "file": "x86/ntdll.dll",
+        "size": 1867960,
+        "sha256": "9c7dbc587db93e8294aced6c2571c1122726aeccfda8b5969c278cbd81d6b509",
+        "source": "C:\\Windows\\SysWOW64\\ntdll.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "ole32": {
+        "file": "x86/ole32.dll",
+        "size": 1425888,
+        "sha256": "aa8dca5b2c39290c48ce98a12b200c1b214949a875960afbc0a82490c6a5fcde",
+        "source": "C:\\Windows\\SysWOW64\\ole32.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "oleaut32": {
+        "file": "x86/oleaut32.dll",
+        "size": 664800,
+        "sha256": "9491e87fd755280d5bf6236fd1fb1e180bdd7b859052ef94dd72606c47373fa8",
+        "source": "C:\\Windows\\SysWOW64\\oleaut32.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "oledlg": {
+        "file": "x86/oledlg.dll",
+        "size": 170496,
+        "sha256": "b7e88b31805b563cd595f748cfbd746092f16daa96d6eb497904b0ff5bbf1ae2",
+        "source": "C:\\Windows\\SysWOW64\\oledlg.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "psapi": {
+        "file": "x86/psapi.dll",
+        "size": 18192,
+        "sha256": "2200307377f1d2aac1102b5c40ad73b265f784cf2385422e066687e832514565",
+        "source": "C:\\Windows\\SysWOW64\\psapi.dll",
+        "version": "10.0.26100.8521 (WinBuild.160101.0800)"
+      },
+      "rstrtmgr": {
+        "file": "x86/rstrtmgr.dll",
+        "size": 202240,
+        "sha256": "a6d0f3d49e7ead73ff34967f1b2e500a536e08d0dc2eff6117138094078b03bf",
+        "source": "C:\\Windows\\SysWOW64\\rstrtmgr.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "samcli": {
+        "file": "x86/samcli.dll",
+        "size": 74752,
+        "sha256": "19c78d2a2c297c527d86cdfa2a316d602899edc7afbc717647329bbc3a570b79",
+        "source": "C:\\Windows\\SysWOW64\\samcli.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "schedcli": {
+        "file": "x86/schedcli.dll",
+        "size": 14848,
+        "sha256": "2eda8eaf6e97a3ec788459dc8cea18e92153948c1b5fec14f25d08e816c302db",
+        "source": "C:\\Windows\\SysWOW64\\schedcli.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "sechost": {
+        "file": "x86/sechost.dll",
+        "size": 554384,
+        "sha256": "0a4309138050bfa43272ad909330bd506bf2cfdbce2e6b1b8a0f84a13d12630b",
+        "source": "C:\\Windows\\SysWOW64\\sechost.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "secur32": {
+        "file": "x86/secur32.dll",
+        "size": 20992,
+        "sha256": "74b2cd35d050c2ae3ef47a5ea7c462338b22efc5e6f5aeec680eca83d7a634c4",
+        "source": "C:\\Windows\\SysWOW64\\secur32.dll",
+        "version": "10.0.26100.7705 (WinBuild.160101.0800)"
+      },
+      "setupapi": {
+        "file": "x86/setupapi.dll",
+        "size": 4605096,
+        "sha256": "81a613ca2ec0b61f4b88f48b77fa47d0ac420d9113b1eecbc6caa6a5b09b53ee",
+        "source": "C:\\Windows\\SysWOW64\\setupapi.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "shcore": {
+        "file": "x86/shcore.dll",
+        "size": 863792,
+        "sha256": "05b9a1ae6748ffa4ca38f8e35930ca137c4197584815e224272c10afb5ea2f2b",
+        "source": "C:\\Windows\\SysWOW64\\shcore.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "shell32": {
+        "file": "x86/shell32.dll",
+        "size": 6864744,
+        "sha256": "10eaa3383949a2f9849197d0d19bd1ae913dd5c5ea40cf2781661a58a5fb98b2",
+        "source": "C:\\Windows\\SysWOW64\\shell32.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "shfolder": {
+        "file": "x86/shfolder.dll",
+        "size": 9216,
+        "sha256": "f9b6ace5a7cf453afcbef19381b6426b253c8f8e1dde074b3580373b1a9d6ff6",
+        "source": "C:\\Windows\\SysWOW64\\shfolder.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "shlwapi": {
+        "file": "x86/shlwapi.dll",
+        "size": 352608,
+        "sha256": "f22f5ef0df31b6fc15f3bb66cb6b3a83dd77f0d04c44606883ace5fdaa693011",
+        "source": "C:\\Windows\\SysWOW64\\shlwapi.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "shunimpl": {
+        "file": "x86/shunimpl.dll",
+        "size": 24064,
+        "sha256": "19015d20610309dbe310efc4d7dfc673b5edb711323c1746c5ebfea6a1313e85",
+        "source": "C:\\Windows\\SysWOW64\\shunimpl.dll",
+        "version": "10.0.26100.5074 (WinBuild.160101.0800)"
+      },
+      "srvcli": {
+        "file": "x86/srvcli.dll",
+        "size": 82112,
+        "sha256": "17159e21d4927bcb1e249a0f6cade3934488af0717ee007bc78a0e5b13e46595",
+        "source": "C:\\Windows\\SysWOW64\\srvcli.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "sspicli": {
+        "file": "x86/sspicli.dll",
+        "size": 183936,
+        "sha256": "85f417196ef8cd9c62e61a2663f800118ebb7693180ca25b3d1a0fb359fda88f",
+        "source": "C:\\Windows\\SysWOW64\\sspicli.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "ucrtbase": {
+        "file": "x86/ucrtbase.dll",
+        "size": 1134192,
+        "sha256": "e4f8f92eef00ff6a0c6d418af756a59d5a4b818d0d1de0d96cc193b4d6759432",
+        "source": "C:\\Windows\\SysWOW64\\ucrtbase.dll",
+        "version": "10.0.26100.9711 (WinBuild.160101.0800)"
+      },
+      "ucrtbased": {
+        "file": "x86/ucrtbased.dll",
+        "size": 1692072,
+        "sha256": "f481eea9e96c1a9fa639816fcf1b300d324c7fc1a65845d339f065b04b9b760f",
+        "source": "C:\\Windows\\SysWOW64\\ucrtbased.dll",
+        "version": "10.0.26100.9457 (WinBuild.160101.0800)"
+      },
+      "urlmon": {
+        "file": "x86/urlmon.dll",
+        "size": 1635144,
+        "sha256": "e91dfc2f140884896c7862b360a4022f59caf74ae52f3e178b25d74304538587",
+        "source": "C:\\Windows\\SysWOW64\\urlmon.dll",
+        "version": "11.00.26100.8117 (WinBuild.160101.0800)"
+      },
+      "user32": {
+        "file": "x86/user32.dll",
+        "size": 2050600,
+        "sha256": "009912a61639dcaf593dcc99f97796df84adc5fb877461fa7d643d6afc9a0fb0",
+        "source": "C:\\Windows\\SysWOW64\\user32.dll",
+        "version": "10.0.26100.8117 (WinBuild.160101.0800)"
+      },
+      "userenv": {
+        "file": "x86/userenv.dll",
+        "size": 169872,
+        "sha256": "7efb98f625680875d4811b5ae84be6c9f92b07e29619437d6fe43eaaa71474f3",
+        "source": "C:\\Windows\\SysWOW64\\userenv.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "vcruntime140d": {
+        "file": "x86/vcruntime140d.dll",
+        "size": 131688,
+        "sha256": "061444aba60e5ec1b5bdb86633caaba8b05743b2fd5a4e4e8b9d8e1346b7e4b7",
+        "source": "C:\\Windows\\SysWOW64\\vcruntime140d.dll",
+        "version": "14.44.35211.0"
+      },
+      "version": {
+        "file": "x86/version.dll",
+        "size": 28976,
+        "sha256": "4f66b88731e84be8e1545eefc589a79e701cca426ce916e4ac9322e60ea9680b",
+        "source": "C:\\Windows\\SysWOW64\\version.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "win32u": {
+        "file": "x86/win32u.dll",
+        "size": 119344,
+        "sha256": "bd319b02be682c01dfc69fb678da82b10b54c2733d906054e0f9be2fcd5df2b7",
+        "source": "C:\\Windows\\SysWOW64\\win32u.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "winhttp": {
+        "file": "x86/winhttp.dll",
+        "size": 928912,
+        "sha256": "f17204f4a8da2fdc735f99a4c80b217095767bd29c8a2b74eb10591659a6c07a",
+        "source": "C:\\Windows\\SysWOW64\\winhttp.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "wininet": {
+        "file": "x86/wininet.dll",
+        "size": 2267432,
+        "sha256": "4026266a473e2b5fe218fd00e288d1d1c3c198622eb399ecd4928f56f85e5e5a",
+        "source": "C:\\Windows\\SysWOW64\\wininet.dll",
+        "version": "11.00.26100.9974 (WinBuild.160101.0800)"
+      },
+      "winmm": {
+        "file": "x86/winmm.dll",
+        "size": 209944,
+        "sha256": "17c0f934f543c33dfcacfcdfda779622c7bf7f7dc8c735c560f1b339fc3c05c0",
+        "source": "C:\\Windows\\SysWOW64\\winmm.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "winspool": {
+        "file": "x86/winspool.drv",
+        "size": 545792,
+        "sha256": "0a4666ec07261313de57f2347e15ca77c066b06566a03fd87dabd3f1dc329e19",
+        "source": "C:\\Windows\\SysWOW64\\winspool.drv",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "wintrust": {
+        "file": "x86/wintrust.dll",
+        "size": 434480,
+        "sha256": "8791f8455a85fafba0293f8a74bd64d8184867ef0b809b2c43744ed3ef303ce8",
+        "source": "C:\\Windows\\SysWOW64\\wintrust.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "wkscli": {
+        "file": "x86/wkscli.dll",
+        "size": 69264,
+        "sha256": "35501bf779f3312fd5bf546de1aa5a7c5c4ada05c1f76ce520333213a77478df",
+        "source": "C:\\Windows\\SysWOW64\\wkscli.dll",
+        "version": "10.0.26100.7019 (WinBuild.160101.0800)"
+      },
+      "ws2_32": {
+        "file": "x86/ws2_32.dll",
+        "size": 439864,
+        "sha256": "fe83b7f35e77321c6a093cac2b7e0ffbd44d87af063e496c373efb5a5f58aa68",
+        "source": "C:\\Windows\\SysWOW64\\ws2_32.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "wsock32": {
+        "file": "x86/wsock32.dll",
+        "size": 16384,
+        "sha256": "c8c95463a95af66a1d098ba991be26a86a860974c4cc25fac68eaf50a31aea29",
+        "source": "C:\\Windows\\SysWOW64\\wsock32.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "wtsapi32": {
+        "file": "x86/wtsapi32.dll",
+        "size": 137120,
+        "sha256": "e206c1ac36e4b6bce785033a74967ed51da533fc7432e322486806aa4038afa0",
+        "source": "C:\\Windows\\SysWOW64\\wtsapi32.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "apisetschema": {
+        "file": "x64/apisetschema.dll",
+        "size": 204136,
+        "sha256": "3835190e96389fb8307ef347b9c4a5984c4063ebb8e23d136abfdc8e54614fc5",
+        "source": "C:\\Windows\\System32\\apisetschema.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)",
+        "use": "namespace-data-only"
+      }
+    },
+    "x64": {
+      "advapi32": {
+        "file": "x64/advapi32.dll",
+        "size": 795272,
+        "sha256": "85dcf04481d8362bc3b47b9a63db52d7ed9d5af90a28cf3532d9354e568d26a6",
+        "source": "C:\\Windows\\System32\\advapi32.dll",
+        "version": "10.0.26100.3624 (WinBuild.160101.0800)"
+      },
+      "apisetschema": {
+        "file": "x64/apisetschema.dll",
+        "size": 204136,
+        "sha256": "3835190e96389fb8307ef347b9c4a5984c4063ebb8e23d136abfdc8e54614fc5",
+        "source": "C:\\Windows\\System32\\apisetschema.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "bcrypt": {
+        "file": "x64/bcrypt.dll",
+        "size": 195128,
+        "sha256": "fb658b74aea2fc655d86e6f567c69e251a527c413a750d3952a7830fc715b446",
+        "source": "C:\\Windows\\System32\\bcrypt.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "bcryptprimitives": {
+        "file": "x64/bcryptprimitives.dll",
+        "size": 732784,
+        "sha256": "6876433316c874bc44e2bac7e344a598e3ea374c2aa060def153ed5a2f09364e",
+        "source": "C:\\Windows\\System32\\bcryptprimitives.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "cabinet": {
+        "file": "x64/cabinet.dll",
+        "size": 195056,
+        "sha256": "61b200e5cfd4de76bee0e96ff52ec1bfa1ec821bd965baf23569f21a5b5117c8",
+        "source": "C:\\Windows\\System32\\cabinet.dll",
+        "version": "5.00 (WinBuild.160101.0800)"
+      },
+      "cfgmgr32": {
+        "file": "x64/cfgmgr32.dll",
+        "size": 357616,
+        "sha256": "8f1d9eb7e0315ab1b07970d15016953e22aedd44fe70337ca9c592983495506d",
+        "source": "C:\\Windows\\System32\\cfgmgr32.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "combase": {
+        "file": "x64/combase.dll",
+        "size": 3892080,
+        "sha256": "b9136a89f90897b8423b10dea838babbf1b6318fd717a37c9dd638caa0a305e3",
+        "source": "C:\\Windows\\System32\\combase.dll",
+        "version": "10.0.26100.7705 (WinBuild.160101.0800)"
+      },
+      "comctl32": {
+        "file": "x64/comctl32.dll",
+        "size": 742904,
+        "sha256": "67e04b3a6650430ba7b57ce01180d7a8f2e06fb04570f4c26b511e6cb05b1761",
+        "source": "C:\\Windows\\System32\\comctl32.dll",
+        "version": "5.82 (WinBuild.160101.0800)"
+      },
+      "comdlg32": {
+        "file": "x64/comdlg32.dll",
+        "size": 991232,
+        "sha256": "9525a6fdcb4c68158ecc9372eb2adfb514e69d504160216cbbb253924f1235ff",
+        "source": "C:\\Windows\\System32\\comdlg32.dll",
+        "version": "10.0.26100.8117 (WinBuild.160101.0800)"
+      },
+      "crypt32": {
+        "file": "x64/crypt32.dll",
+        "size": 1583032,
+        "sha256": "bca7a7a91c758b78c7fb9b6fcc6b72dcb2c660aae809b402a2ade9999ac5df6b",
+        "source": "C:\\Windows\\System32\\crypt32.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "cryptbase": {
+        "file": "x64/cryptbase.dll",
+        "size": 70096,
+        "sha256": "09c2d3e0f1c3d86f4a69496acf6d0c0901715ee2f02f20afc10d6dc9e639b03f",
+        "source": "C:\\Windows\\System32\\cryptbase.dll",
+        "version": "10.0.26100.9711 (WinBuild.160101.0800)"
+      },
+      "cryptsp": {
+        "file": "x64/cryptsp.dll",
+        "size": 132584,
+        "sha256": "e2384658c8dc31ecad2b47e1f0483edb7ad94f79dae270db6f1ed9677347579d",
+        "source": "C:\\Windows\\System32\\cryptsp.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "davhlpr": {
+        "file": "x64/davhlpr.dll",
+        "size": 61440,
+        "sha256": "57795e6ab7db484be58c533af7af55aa67932a1b6c69f1b2f7cae7eb47a29a3d",
+        "source": "C:\\Windows\\System32\\davhlpr.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "dbgcore": {
+        "file": "x64/dbgcore.dll",
+        "size": 241664,
+        "sha256": "133437b8989029ec6ab4c14a5f2ebd1393522af057ac580452cf573a9a05a0cb",
+        "source": "C:\\Windows\\System32\\dbgcore.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "dbghelp": {
+        "file": "x64/dbghelp.dll",
+        "size": 2317664,
+        "sha256": "547a1a6b57ca6c3d77bf8a1ab1096377c11e7c35d28622463729daf28841e578",
+        "source": "C:\\Windows\\System32\\dbghelp.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "devrtl": {
+        "file": "x64/devrtl.dll",
+        "size": 90112,
+        "sha256": "cd78877c9ee865e89ace229948dfad328e5d0c42c0dcbc98c2d768e21a124bb2",
+        "source": "C:\\Windows\\System32\\devrtl.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "dfscli": {
+        "file": "x64/dfscli.dll",
+        "size": 94208,
+        "sha256": "d91599565f3c6685903b53b72739cffb15ec1503df8010c0a7e2d755c1f9a8a8",
+        "source": "C:\\Windows\\System32\\dfscli.dll",
+        "version": "10.0.26100.1150 (WinBuild.160101.0800)"
+      },
+      "dpapi": {
+        "file": "x64/dpapi.dll",
+        "size": 40960,
+        "sha256": "f1c4c0719336b952e838119be42df427d67621a265323593449a7a832f90cb20",
+        "source": "C:\\Windows\\System32\\dpapi.dll",
+        "version": "10.0.26100.8521 (WinBuild.160101.0800)"
+      },
+      "dsreg": {
+        "file": "x64/dsreg.dll",
+        "size": 1566328,
+        "sha256": "82b659b172927be8c13f66617d19503f266641b41909af9565cb77d44c2dc812",
+        "source": "C:\\Windows\\System32\\dsreg.dll",
+        "version": "10.0.26100.9278 (WinBuild.160101.0800)"
+      },
+      "dsrole": {
+        "file": "x64/dsrole.dll",
+        "size": 55184,
+        "sha256": "17c809fcf3959378c9be6b44f37806d2446e080ed1a121062ffbe876dd688dff",
+        "source": "C:\\Windows\\System32\\dsrole.dll",
+        "version": "10.0.26100.1150 (WinBuild.160101.0800)"
+      },
+      "gdi32": {
+        "file": "x64/gdi32.dll",
+        "size": 187456,
+        "sha256": "772c73e294a4c5f5e0d4146288af95287a85c074d3aee3fa9f320dc010d7dbfe",
+        "source": "C:\\Windows\\System32\\gdi32.dll",
+        "version": "10.0.26100.8328 (WinBuild.160101.0800)"
+      },
+      "gdi32full": {
+        "file": "x64/gdi32full.dll",
+        "size": 1241232,
+        "sha256": "cdb6e40c9d5e5d0ea32eca7fbec65841ac73b527696dd49c20d1e8369d79767b",
+        "source": "C:\\Windows\\System32\\gdi32full.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "imagehlp": {
+        "file": "x64/imagehlp.dll",
+        "size": 137832,
+        "sha256": "58117bbc51c4a56b6c4789e190f33a540b7734e394ada9652e2832e3d2e16588",
+        "source": "C:\\Windows\\System32\\imagehlp.dll",
+        "version": "10.0.26100.4202 (WinBuild.160101.0800)"
+      },
+      "iphlpapi": {
+        "file": "x64/iphlpapi.dll",
+        "size": 232544,
+        "sha256": "75c96c32969e9e1c13590287a63fb124af734bf4984fcb545cbc95523405cb2b",
+        "source": "C:\\Windows\\System32\\iphlpapi.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "joinutil": {
+        "file": "x64/joinutil.dll",
+        "size": 184320,
+        "sha256": "072f7615e48998cbf2c30804c0bb8ff41181164bfca13b9c9ea023a050b3218c",
+        "source": "C:\\Windows\\System32\\joinutil.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "kernel32": {
+        "file": "x64/kernel32.dll",
+        "size": 862016,
+        "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+        "source": "C:\\Windows\\System32\\kernel32.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "kernelbase": {
+        "file": "x64/kernelbase.dll",
+        "size": 4288152,
+        "sha256": "9eb6768c3020992f8f616f7edfead6254dd6d4c6042d1468d790ec3004cb4bbc",
+        "source": "C:\\Windows\\System32\\kernelbase.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "logoncli": {
+        "file": "x64/logoncli.dll",
+        "size": 311768,
+        "sha256": "ab032235d03b68387fdb28756d44481d5eab74c7752b489f0284d3a0e99fe2eb",
+        "source": "C:\\Windows\\System32\\logoncli.dll",
+        "version": "10.0.26100.7019 (WinBuild.160101.0800)"
+      },
+      "lz32": {
+        "file": "x64/lz32.dll",
+        "size": 12288,
+        "sha256": "eca11001c75a9fbcdbbf11643358596860a96f47b6034970b41ba6fea2088604",
+        "source": "C:\\Windows\\System32\\lz32.dll",
+        "version": "5.00 (WinBuild.160101.0800)"
+      },
+      "mpr": {
+        "file": "x64/mpr.dll",
+        "size": 161712,
+        "sha256": "05bf511e77fc4f6e410325a6c07b607e0f80fa9bdc5d4312ce68eab5293801d0",
+        "source": "C:\\Windows\\System32\\mpr.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "msvcrt": {
+        "file": "x64/msvcrt.dll",
+        "size": 716104,
+        "sha256": "fc1447db4e4814cbcb002179a8003a41f383fc417879f628727043cab8c25093",
+        "source": "C:\\Windows\\System32\\msvcrt.dll",
+        "version": "7.0.26100.9711 (WinBuild.160101.0800)"
+      },
+      "mswsock": {
+        "file": "x64/mswsock.dll",
+        "size": 461808,
+        "sha256": "67fb9c45ed916c05d3e1615d186396ecf04d39a2be4d3a5ed9ef39595b4b6ea9",
+        "source": "C:\\Windows\\System32\\mswsock.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "ncrypt": {
+        "file": "x64/ncrypt.dll",
+        "size": 220064,
+        "sha256": "a816fd589262ddf41d795e85acb2b083657f1889e2e3f6882a4502c66c000484",
+        "source": "C:\\Windows\\System32\\ncrypt.dll",
+        "version": "10.0.26100.1591 (WinBuild.160101.0800)"
+      },
+      "netapi32": {
+        "file": "x64/netapi32.dll",
+        "size": 117160,
+        "sha256": "d5b12248b116177329bf72cb517d515637cf2476dff1c159a0e1e7d28420be09",
+        "source": "C:\\Windows\\System32\\netapi32.dll",
+        "version": "10.0.26100.7019 (WinBuild.160101.0800)"
+      },
+      "netjoin": {
+        "file": "x64/netjoin.dll",
+        "size": 212992,
+        "sha256": "c6fbf9ff1ae64bdd73b3b62a6acdd7da82f35ce8c5e6c2b2aeebeaac686c8627",
+        "source": "C:\\Windows\\System32\\netjoin.dll",
+        "version": "10.0.26100.8115 (WinBuild.160101.0800)"
+      },
+      "netprovfw": {
+        "file": "x64/netprovfw.dll",
+        "size": 98304,
+        "sha256": "c74cbc4b72a8d83af76b170e2dd71f180ab70037a383815fdd2082eb29777133",
+        "source": "C:\\Windows\\System32\\netprovfw.dll",
+        "version": "10.0.26100.1150 (WinBuild.160101.0800)"
+      },
+      "netutils": {
+        "file": "x64/netutils.dll",
+        "size": 63336,
+        "sha256": "71e1eb4a3027cf348d71bfdfebf0ede76d05d521293250d627417f7c2d9478d8",
+        "source": "C:\\Windows\\System32\\netutils.dll",
+        "version": "10.0.26100.1882 (WinBuild.160101.0800)"
+      },
+      "ntdll": {
+        "file": "x64/ntdll.dll",
+        "size": 2575008,
+        "sha256": "a0f81bf5c610c0ff0a550adc020a58446f214790c748057bb575042e972e6a34",
+        "source": "C:\\Windows\\System32\\ntdll.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "ole32": {
+        "file": "x64/ole32.dll",
+        "size": 1716408,
+        "sha256": "83f1f855f2985785a45976a6a5e2aacdc8900f61e373978668f5fa3456f09a66",
+        "source": "C:\\Windows\\System32\\ole32.dll",
+        "version": "10.0.26100.6725 (WinBuild.160101.0800)"
+      },
+      "oleaut32": {
+        "file": "x64/oleaut32.dll",
+        "size": 920320,
+        "sha256": "3b1e3a9338a0d56dff16ad80423654eb6d63d16f0672666d5f7de6a90b7b1e86",
+        "source": "C:\\Windows\\System32\\oleaut32.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "oledlg": {
+        "file": "x64/oledlg.dll",
+        "size": 233472,
+        "sha256": "5232597433db4abd5a67eaac275b463a09cc3ef54716129544ecf76fb32e6e7a",
+        "source": "C:\\Windows\\System32\\oledlg.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "psapi": {
+        "file": "x64/psapi.dll",
+        "size": 42864,
+        "sha256": "6c8ebe6621224d11ded0c920873d67b5255fd515e8c4ea803cd587c8232bee5c",
+        "source": "C:\\Windows\\System32\\psapi.dll",
+        "version": "10.0.26100.8521 (WinBuild.160101.0800)"
+      },
+      "rstrtmgr": {
+        "file": "x64/rstrtmgr.dll",
+        "size": 274432,
+        "sha256": "5719f5246bf597bad0a3fa86de34556e8d598fd40fd3295b0cd0e66586a12001",
+        "source": "C:\\Windows\\System32\\rstrtmgr.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "samcli": {
+        "file": "x64/samcli.dll",
+        "size": 110592,
+        "sha256": "b53f9934a3e38d9c82a55d40f3e27e94c7211f1c2d11e6d3fad88151e70fd556",
+        "source": "C:\\Windows\\System32\\samcli.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "schedcli": {
+        "file": "x64/schedcli.dll",
+        "size": 45056,
+        "sha256": "e25c9b8ae3104d33fa7d803eece085828d6b89ae4527033ff7efe5ffb6208f08",
+        "source": "C:\\Windows\\System32\\schedcli.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "sechost": {
+        "file": "x64/sechost.dll",
+        "size": 716136,
+        "sha256": "bfba167e580dd8ceecc0ebf6087fc6dfac4e3a0d5fe53494ae26e7313df00878",
+        "source": "C:\\Windows\\System32\\sechost.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "secur32": {
+        "file": "x64/secur32.dll",
+        "size": 53248,
+        "sha256": "4050dfd0d4e04e8d013cb16c09d90c2177e2b7e4f102f5931187b2bd0c9d14fc",
+        "source": "C:\\Windows\\System32\\secur32.dll",
+        "version": "10.0.26100.7705 (WinBuild.160101.0800)"
+      },
+      "setupapi": {
+        "file": "x64/setupapi.dll",
+        "size": 4842416,
+        "sha256": "74a265f36ff231e64a279675bb187faf8391a727ca804384fabd2d7437457b8e",
+        "source": "C:\\Windows\\System32\\setupapi.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "shcore": {
+        "file": "x64/shcore.dll",
+        "size": 1028664,
+        "sha256": "b96660ad36113b7d13f6098508e213634f8a714ca30e9417ebc8c155cd135164",
+        "source": "C:\\Windows\\System32\\shcore.dll",
+        "version": "10.0.26100.8117 (WinBuild.160101.0800)"
+      },
+      "shell32": {
+        "file": "x64/shell32.dll",
+        "size": 8189472,
+        "sha256": "10560eff83911e165674adafd31e05450ca827f2b5800e91130823b1e854f5d0",
+        "source": "C:\\Windows\\System32\\shell32.dll",
+        "version": "10.0.26100.9549 (WinBuild.160101.0800)"
+      },
+      "shfolder": {
+        "file": "x64/shfolder.dll",
+        "size": 32768,
+        "sha256": "13c479b1a4e2da092811ec64179eb12689eb1a5a4078c59eee890f1dfb90eb24",
+        "source": "C:\\Windows\\System32\\shfolder.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "shlwapi": {
+        "file": "x64/shlwapi.dll",
+        "size": 449280,
+        "sha256": "855aa0dc138d81ce2491f5c96cbcbc33d72eac697d6b447b80e81b9a378a320a",
+        "source": "C:\\Windows\\System32\\shlwapi.dll",
+        "version": "10.0.26100.8117 (WinBuild.160101.0800)"
+      },
+      "shunimpl": {
+        "file": "x64/shunimpl.dll",
+        "size": 53248,
+        "sha256": "400853417296bbfffd140cd95c70335006452ba5068aa12459f2bf850ff8d28b",
+        "source": "C:\\Windows\\System32\\shunimpl.dll",
+        "version": "10.0.26100.5074 (WinBuild.160101.0800)"
+      },
+      "spoolss": {
+        "file": "x64/spoolss.dll",
+        "size": 180224,
+        "sha256": "bca94e80a3613b066392b64d68cd30343877e7c071e56af6526fd70da9089509",
+        "source": "C:\\Windows\\System32\\spoolss.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "srvcli": {
+        "file": "x64/srvcli.dll",
+        "size": 146080,
+        "sha256": "6170dddf6a03b2b3e9520e301fb3a06fae7fb4c617b2c7d7cceb2160e829fd4d",
+        "source": "C:\\Windows\\System32\\srvcli.dll",
+        "version": "10.0.26100.1150 (WinBuild.160101.0800)"
+      },
+      "sspicli": {
+        "file": "x64/sspicli.dll",
+        "size": 324240,
+        "sha256": "3cd898a6e69c0aeac1aaccb1494944fb36e3fec873e1840105b097edc0954184",
+        "source": "C:\\Windows\\System32\\sspicli.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "ucrtbase": {
+        "file": "x64/ucrtbase.dll",
+        "size": 1399656,
+        "sha256": "dedb7611e1abc1ff3852dcac3d4c93a048d729e25b061973b9969f22698f14ca",
+        "source": "C:\\Windows\\System32\\ucrtbase.dll",
+        "version": "10.0.26100.9711 (WinBuild.160101.0800)"
+      },
+      "ucrtbased": {
+        "file": "x64/ucrtbased.dll",
+        "size": 2120120,
+        "sha256": "2ca9ad1c1e81ec2872bd4e9dade6294d8cd0e880e01227446b84fa607997f1bd",
+        "source": "C:\\Windows\\System32\\ucrtbased.dll",
+        "version": "10.0.26100.9457 (WinBuild.160101.0800)"
+      },
+      "urlmon": {
+        "file": "x64/urlmon.dll",
+        "size": 1940848,
+        "sha256": "2046da6c498f10e42cb1f6ae6d86085c5c16e2d99b75b774b5fea554ceb0b046",
+        "source": "C:\\Windows\\System32\\urlmon.dll",
+        "version": "11.00.26100.8117 (WinBuild.160101.0800)"
+      },
+      "user32": {
+        "file": "x64/user32.dll",
+        "size": 2003968,
+        "sha256": "4f66c3c584276f7df0dbfb78332315990ef81276661c8eacd8ba93197931ff91",
+        "source": "C:\\Windows\\System32\\user32.dll",
+        "version": "10.0.26100.8117 (WinBuild.160101.0800)"
+      },
+      "userenv": {
+        "file": "x64/userenv.dll",
+        "size": 236744,
+        "sha256": "0211627bed22bf4ed6881a9a1e90bdf8878045510e018b7e02629cb78c5a9bea",
+        "source": "C:\\Windows\\System32\\userenv.dll",
+        "version": "10.0.26100.7920 (WinBuild.160101.0800)"
+      },
+      "vcruntime140d": {
+        "file": "x64/vcruntime140d.dll",
+        "size": 196224,
+        "sha256": "098a800e8d227b2c683274789b93671a668d76fe0bb7817e4921ee473db4c17e",
+        "source": "C:\\Windows\\System32\\vcruntime140d.dll",
+        "version": "14.44.35211.0"
+      },
+      "version": {
+        "file": "x64/version.dll",
+        "size": 55192,
+        "sha256": "cea99f212af557a9613150c5509631403ed0f05f5d9a06ac42039bd59b40e39a",
+        "source": "C:\\Windows\\System32\\version.dll",
+        "version": "10.0.26100.1150 (WinBuild.160101.0800)"
+      },
+      "win32u": {
+        "file": "x64/win32u.dll",
+        "size": 182632,
+        "sha256": "5db5c7ceec0b8c19344d3720bb3548ad01831966d27d766204429d3147e46ecc",
+        "source": "C:\\Windows\\System32\\win32u.dll",
+        "version": "10.0.26100.9974 (WinBuild.160101.0800)"
+      },
+      "winhttp": {
+        "file": "x64/winhttp.dll",
+        "size": 1224552,
+        "sha256": "effcdf29cf2fb29a3332833fbd7fc669c00cad5539f132db24b222cbc6c0b9fd",
+        "source": "C:\\Windows\\System32\\winhttp.dll",
+        "version": "10.0.26100.8521 (WinBuild.160101.0800)"
+      },
+      "wininet": {
+        "file": "x64/wininet.dll",
+        "size": 2750048,
+        "sha256": "21ba5468504c5d5c558d8939891ad939e4249387f7d3847637f4bb3741e079cb",
+        "source": "C:\\Windows\\System32\\wininet.dll",
+        "version": "11.00.26100.8117 (WinBuild.160101.0800)"
+      },
+      "winmm": {
+        "file": "x64/winmm.dll",
+        "size": 236712,
+        "sha256": "7aa646b2bd1f2d8714225d303bb1a38bb2b2faef62285a52eea567485ca6960b",
+        "source": "C:\\Windows\\System32\\winmm.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "winspool": {
+        "file": "x64/winspool.drv",
+        "size": 712704,
+        "sha256": "fbbdb33a6ca7d0787ffce394d44883c188f8627b849c1afee235e4b20d026711",
+        "source": "C:\\Windows\\System32\\winspool.drv",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "wintrust": {
+        "file": "x64/wintrust.dll",
+        "size": 561816,
+        "sha256": "8e0330ecb240c0e2582e19bc03b0bd48209ff69045bb349b89c41a6f34eca09e",
+        "source": "C:\\Windows\\System32\\wintrust.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      },
+      "wkscli": {
+        "file": "x64/wkscli.dll",
+        "size": 121280,
+        "sha256": "9207aa4d33ed79d9a5199185514ecae5c4e85b4bcef633268875898dba5a3367",
+        "source": "C:\\Windows\\System32\\wkscli.dll",
+        "version": "10.0.26100.7019 (WinBuild.160101.0800)"
+      },
+      "ws2_32": {
+        "file": "x64/ws2_32.dll",
+        "size": 549392,
+        "sha256": "d4dbce9799d1b6260b20c595f212496a0d3067428a0b5a1a9a33d325f6ca1a4b",
+        "source": "C:\\Windows\\System32\\ws2_32.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "wsock32": {
+        "file": "x64/wsock32.dll",
+        "size": 40960,
+        "sha256": "7c6658e8ddb19e10679c13050bc7febc33d190b162b653ebafb0da6e7d292519",
+        "source": "C:\\Windows\\System32\\wsock32.dll",
+        "version": "10.0.26100.1 (WinBuild.160101.0800)"
+      },
+      "wtsapi32": {
+        "file": "x64/wtsapi32.dll",
+        "size": 195112,
+        "sha256": "38ee662afee154b6d02c0fe28178d6f497c83f1b4ec6240cb34bf0f0d111ae75",
+        "source": "C:\\Windows\\System32\\wtsapi32.dll",
+        "version": "10.0.26100.9818 (WinBuild.160101.0800)"
+      }
+    }
+  },
+  "files": {
+    "c_1252.nls": {
+      "file": "nls/c_1252.nls",
+      "size": 66082,
+      "sha256": "9df288d7098c73a9fa5fd19c46ca81266b7c841420ea36617cd9587196703e54",
+      "source": "C:\\Windows\\System32\\c_1252.nls"
+    },
+    "c_437.nls": {
+      "file": "nls/c_437.nls",
+      "size": 66594,
+      "sha256": "ab619a4fcd4b20ee15b319afdda0a8af0c30881ec2c2d996d88ade01c1e87724",
+      "source": "C:\\Windows\\System32\\c_437.nls"
+    },
+    "l_intl.nls": {
+      "file": "nls/l_intl.nls",
+      "size": 9926,
+      "sha256": "f8e9574c1c2ee28c669e903f5faf86ac24476f692076340b23881b4d0c82112b",
+      "source": "C:\\Windows\\System32\\l_intl.nls"
+    },
+    "locale.nls": {
+      "file": "nls/locale.nls",
+      "size": 862808,
+      "sha256": "00d972d678db02525b731e1286e8daf53e87e5cbc58edcaf90de4222470a639a",
+      "source": "C:\\Windows\\System32\\locale.nls"
+    },
+    "x64-csr-section": {
+      "file": "x64/csr-section.bin",
+      "size": 20480,
+      "sha256": "ddda118ddd21732c901d9a8dad868daf197cb9eb61d2fa5c9939378f8238b17b",
+      "source": "live process PEB ReadOnlySharedMemoryBase, VirtualQuery PAGE_READONLY"
+    },
+    "x86-csr-section": {
+      "file": "x86/csr-section.bin",
+      "size": 20480,
+      "sha256": "ddda118ddd21732c901d9a8dad868daf197cb9eb61d2fa5c9939378f8238b17b",
+      "source": "live process PEB ReadOnlySharedMemoryBase, VirtualQuery PAGE_READONLY"
+    },
+    "registry": {
+      "file": "registry.json",
+      "size": 344988,
+      "sha256": "d27ae6dfa000721028ab377f6ac861ddfef0fb354d62c7d096f71a4d17b788f8",
+      "source": "selected live HKLM NLS/CNG and executing SYSTEM HKCU International raw values"
+    }
+  },
+  "csr": {
+    "x86": {
+      "architecture": "x86",
+      "size": 20480,
+      "readonly_offset": 1872,
+      "view_base": "0x7f530000",
+      "server_base": "0xffffffffb2d10000",
+      "server_pid": 880,
+      "protection": 2,
+      "capture_utc": "2026-11-18T17:47:58.7589521Z",
+      "section": "x86-csr-section"
+    },
+    "x64": {
+      "architecture": "x64",
+      "size": 20480,
+      "readonly_offset": 1872,
+      "view_base": "0x7df46e510000",
+      "server_base": "0x7ff5b2d10000",
+      "server_pid": 880,
+      "protection": 2,
+      "capture_utc": "2026-11-18T17:47:54.5540639Z",
+      "section": "x64-csr-section"
+    }
+  },
+  "scope": "Selected environment inputs, no machine secrets or user payload keys",
+  "missing_capture_files": [
+    "x64/msvbvm50.dll",
+    "x64/msvbvm60.dll",
+    "x86/apisetschema.dll",
+    "x86/msvbvm50.dll",
+    "x86/spoolss.dll"
+  ]
+}

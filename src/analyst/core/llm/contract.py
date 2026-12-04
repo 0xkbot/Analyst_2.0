@@ -1,0 +1,24 @@
+ROLE_SYSTEM = "system"
+ROLE_USER = "user"
+ROLE_ASSISTANT = "assistant"
+ROLE_TOOL = "tool"
+ROLE_HISTORY = "history"
+
+FINISH_LENGTH = "length"
+
+CALL_STATUS_COMPLETED = "completed"
+CALL_STATUS_CONTEXT_EXCEEDED = "context_exceeded"
+CALL_STATUS_FAILED = "failed"
+
+LLM_LINE_KIND_REQUEST = "llm_request"
+LLM_LINE_KIND_JSON_REQUEST = "llm_json_request"
+LLM_LINE_KIND_RESPONSE = "llm_response"
+LLM_LINE_KIND_CALL = "llm_call"
+LLM_LINE_KIND_FAILURE = "llm_failure"
+
+COMPACTION_STATUS_COMPLETED = "completed"
+COMPACTION_STATUS_FAILED = "failed"
+COMPACTION_STATUS_CONTEXT_OVERFLOW = "context_overflow"
+
+TOOL_RESULT_KIND_DOMAIN = "domain"
+TOOL_RESULT_KIND_CONTROL = "control"

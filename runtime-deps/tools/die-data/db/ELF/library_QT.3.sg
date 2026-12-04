@@ -1,0 +1,23 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+
+meta("library", "Qt");
+
+function detect() {
+
+    if (ELF.isStringInTablePresent(".dynstr", "libQtCore.so.4")) {
+        sVersion = "4.X";
+        bDetected = true;
+    } else if (ELF.isStringInTablePresent(".dynstr", "libQt5Core.so.5")) {
+        sVersion = "5.X";
+        bDetected = true;
+    } else if (ELF.isStringInTablePresent(".dynstr", "libQt6Core_x86.so")) {
+        sVersion = "6.X";
+        bDetected = true;
+    } else if (ELF.isStringInTablePresent(".dynstr", "libQt6Core.so.6")) {
+        sVersion = "6.X";
+        bDetected = true;
+    }
+
+    return result();
+}

@@ -1,0 +1,32 @@
+// Detect It Easy: detection rule file
+
+// 静态链接的 zlib。主库 library_zlib 只看导入表（zlib1.dll 一类），静态链接认不出。
+// 依据 inftrees.c / deflate.c 里的版权串：" inflate 1.3.1 Copyright 1995-2024 Mark Adler "，用了解压或压缩就会链入。
+// 只扫 .rdata 前 16 MB：常量串在这里；.data / .rsrc / 附加数据里的同名串多是内嵌载荷，不是宿主链接的代码。
+
+meta("library", "zlib");
+
+function detect() {
+    if (PE.isLibraryPresentExp(/^zlib/i)) {
+        return result();
+    }
+    var section = PE.section[".rdata"];
+    if (!section) {
+        return result();
+    }
+    var end = section.FileOffset + Math.min(section.FileSize, 0x1000000);
+    var markers = ["inflate ", "deflate "];
+    for (var i = 0; i < markers.length && !bDetected; i++) {
+        var offset = PE.findString(section.FileOffset, end - section.FileOffset, markers[i]);
+        for (var tries = 0; offset != -1 && tries < 64 && !bDetected; tries++) {
+            var match = /^(?:in|de)flate (\d+\.\d+[^ ]*) Copyright 1995-/.exec(PE.getString(offset, 80));
+            if (match) {
+                sVersion = match[1];
+                sOptions = "static";
+                bDetected = true;
+            }
+            offset = PE.findString(offset + 1, end - offset - 1, markers[i]);
+        }
+    }
+    return result();
+}

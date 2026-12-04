@@ -1,0 +1,31 @@
+// Detect It Easy: detection rule file
+
+// NativeAOT (.NET Native) image: managed code compiled ahead of time, so the PE carries no CLR
+// header at all. PE/_Microsoft.6.sg in the main database reports the same product, but only for
+// images whose entry point is "sub rsp, 0x28" preceded by NOP/INT3, that keep a Rich signature,
+// an export directory and at least six sections — an AOT console app without resources already
+// has five and is missed. This rule looks only at the image layout ILC and its Windows targets
+// produce: managed code in ".managed", rehydrated data in "hydrated", and the runtime's
+// DotNetRuntimeDebugHeader data export (Microsoft.NETCore.Native.targets exports it on Windows
+// unless DebuggerSupport is false).
+
+meta("library", ".NET Native");
+
+function detect() {
+    // The main database runs first and reports this product whenever its own gate holds;
+    // this rule only has to cover what that gate drops, so it stays out of an already
+    // reported library.
+    if (PE.isNet() || _getNumberOfResults("library")) {
+        return result();
+    }
+
+    // No other toolchain emits these section names or this export, so each is decisive on its own.
+    if (PE.section[".managed"] || PE.section["hydrated"]) {
+        sOptions = "AOT section";
+        bDetected = true;
+    } else if (PE.isExportFunctionPresent("DotNetRuntimeDebugHeader")) {
+        bDetected = true;
+    }
+
+    return result();
+}

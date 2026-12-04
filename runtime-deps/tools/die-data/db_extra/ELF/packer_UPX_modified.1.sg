@@ -1,0 +1,77 @@
+// Detect It Easy: detection rule file
+
+// UPX whose "UPX!" magic and "$Id: UPX" string were altered: the main rule misses it, but the trailing
+// 32-byte PackHeader still carries its own checksum. upx looks for it in the same place.
+meta("packer", "UPX");
+
+function isElfFormat(nFormat) {
+    // little-endian Linux / BSD ELF formats of UPX
+    return [12, 20, 22, 23, 25, 30, 39, 42].indexOf(nFormat) != -1;
+}
+
+function readWord(nOffset) {
+    return ELF.readByte(nOffset) | (ELF.readByte(nOffset + 1) << 8);
+}
+
+function detect() {
+    if (_isResultPresent("packer", "UPX")) return result();
+    var nSize = ELF.getSize(), nEnd = nSize, nFloor = Math.max(nSize - 8192, 36);
+    while (nEnd > nFloor && ELF.readByte(nEnd - 1) == 0) nEnd--;
+    // PackHeader is followed by the 4-byte overlay_offset, whose high bytes may be zero
+    for (var nOffset = nEnd - 33; nOffset >= Math.max(nEnd - 48, 0); nOffset--) {
+        var nVersion = ELF.readByte(nOffset + 4);
+        if (nVersion < 10 || nVersion > 14 || !isElfFormat(ELF.readByte(nOffset + 5))) continue;
+        var nSum = 0;
+        for (var i = 4; i < 31; i++) nSum += ELF.readByte(nOffset + i);
+        if (nSum % 251 != ELF.readByte(nOffset + 31)) continue;
+        var nUncompressed = ELF.readDword(nOffset + 16), nCompressed = ELF.readDword(nOffset + 20);
+        var nOverlay = ELF.readDword(nOffset + 32);
+        if (nCompressed == 0 || nCompressed >= nUncompressed || nOverlay < 12 || nOverlay >= nSize) continue;
+        sOptions = "modified";
+        bDetected = true;
+        break;
+    }
+    if (bDetected) return result();
+
+    // Missing PackHeader: only the validated little-endian x86 ELF32/ELF64,
+    // v13/v14, 12-byte b_info layout. No magic or loader string is required.
+    if (nSize < 256 || ELF.readByte(5) != 1 || ELF.readByte(6) != 1) return result();
+    var nClass = ELF.readByte(4), nMachine = readWord(18), nPhOff, nPhEntSize, nPhNum, nFormat, nEntry;
+    if (nClass == 1 && nMachine == 3) {
+        nPhOff = ELF.readDword(28); nPhEntSize = readWord(42); nPhNum = readWord(44);
+        nFormat = 12; nEntry = ELF.readDword(24);
+        if (nPhOff != 52 || nPhEntSize != 32) return result();
+    } else if (nClass == 2 && nMachine == 62) {
+        if (ELF.readDword(36) != 0) return result();
+        nPhOff = ELF.readDword(32); nPhEntSize = readWord(54); nPhNum = readWord(56);
+        nFormat = 22; nEntry = ELF.readDword(28) == 0 ? ELF.readDword(24) : 0x401180;
+        if (nPhOff != 64 || nPhEntSize != 56) return result();
+    } else return result();
+    var nType = readWord(16);
+    if ((nType != 2 && nType != 3) || (nType == 2 && nEntry < 0x401180)) return result();
+    if (nPhNum < 1 || nPhNum > 64) return result();
+    var nLinfo = nPhOff + nPhNum * nPhEntSize;
+    if (nLinfo + 36 > nSize) return result();
+    var nVersion = ELF.readByte(nLinfo + 10);
+    if ((nVersion != 13 && nVersion != 14) || ELF.readByte(nLinfo + 11) != nFormat
+        || readWord(nLinfo + 8) < 1 || readWord(nLinfo + 8) >= nSize) return result();
+    var nFileSize = ELF.readDword(nLinfo + 16), nBlockSize = ELF.readDword(nLinfo + 20);
+
+    // A damaged but physically present PackHeader is not a missing-header case.
+    for (var nCandidate = Math.max(nEnd - 48, 0); nCandidate < Math.max(nEnd - 32, 0); nCandidate++) {
+        if (nCandidate + 36 <= nSize && ELF.readByte(nCandidate + 4) == nVersion
+            && ELF.readByte(nCandidate + 5) == nFormat
+            && (ELF.readDword(nCandidate + 32) == nLinfo + 12
+                || ELF.readDword(nCandidate + 24) == nFileSize)) return result();
+    }
+
+    var nUnc = ELF.readDword(nLinfo + 24), nCpr = ELF.readDword(nLinfo + 28);
+    var nMethod = ELF.readByte(nLinfo + 32);
+    if (nFileSize <= nSize || nFileSize > 536870912 || nBlockSize < 1 || nBlockSize > nFileSize
+        || nUnc < 2 || nUnc > nBlockSize || nCpr < 2 || nCpr >= nUnc || nLinfo + 36 + nCpr > nSize
+        || [2, 5, 8, 14].indexOf(nMethod) == -1 || ELF.readByte(nLinfo + 35) != 0) return result();
+    sOptions = "missing PackHeader";
+    bDetected = true;
+
+    return result();
+}

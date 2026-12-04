@@ -1,0 +1,22 @@
+// Detect It Easy: detection rule file
+
+// 静态链接的 JsonCpp。用到 Json::Value 就会链入 json_value.cpp，其成员函数类型检查的断言前缀 "in Json::Value::" 一定在宿主里。
+// 版本串只在头文件宏里，不调用 versionString 就不出现，不报版本。只扫 .rdata 前 16 MB。
+
+meta("library", "JsonCpp");
+
+function detect() {
+    if (PE.isLibraryPresentExp(/jsoncpp/i)) {
+        return result();
+    }
+    var section = PE.section[".rdata"];
+    if (!section) {
+        return result();
+    }
+    var size = Math.min(section.FileSize, 0x1000000);
+    if (PE.findString(section.FileOffset, size, "in Json::Value::") != -1) {
+        bDetected = true;
+        sOptions = "static";
+    }
+    return result();
+}

@@ -1,0 +1,37 @@
+# Python and frontend build output
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+node_modules/
+build/
+dist/
+dist-offline/
+
+# Generated application data and caches
+.runtime/
+/data/
+ida-home/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+runtime-deps/tools/osslsigncode-data/trust-store/.sync.lock
+runtime-deps/tools/osslsigncode-data/trust-store/cache/
+runtime-deps/tools/osslsigncode-data/trust-store/downloads/
+
+# IDA installation and personal credentials
+runtime-deps/tools/ida/*
+!runtime-deps/tools/ida/funcsig/
+!runtime-deps/tools/ida/plugins/
+runtime-deps/tools/ida/plugins/*
+!runtime-deps/tools/ida/plugins/analyst_funcsig.so
+*.hexlic
+ida.reg
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+*.swp

@@ -1,0 +1,15 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+meta("compiler", "Watcom");
+
+function detect() {
+    if (ELF.compareEP("33ed8925........598bf48d44....505651e8")) {
+        sName = "Open Watcom C/C++32";
+        sOptions = "2002";
+        bDetected = true;
+    }
+
+    sLang = "C/C++";
+
+    return result();
+}

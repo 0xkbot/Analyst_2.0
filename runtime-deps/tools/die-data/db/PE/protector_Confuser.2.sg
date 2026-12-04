@@ -1,0 +1,23 @@
+// Detect It Easy: detection rule file
+// Author: Levis <levintaeyeon@live.com> http://ltops9.wordpress.com/
+
+meta("protector", "Confuser");
+
+function detect() {
+    if (PE.isNetObjectPresent("ConfusedByAttribute")) {
+        sVersion = "1.X";
+        bDetected = true;
+    }
+
+    if (PE.getNetAssemblyName().indexOf("вє∂ѕ ρяσтє¢тσя") == 0) {
+        sName = "ConfuserEx";
+        sVersion = "Bed's mod";
+        bDetected = true;
+    } else if (bDetected && PE.isNetObjectPresent("DotNetPatcherPackerAttribute")) {
+        sName = "ConfuserEx";
+        sVersion = "DotNetPatcher mod";
+        bDetected = true;
+    }
+
+    return result();
+}

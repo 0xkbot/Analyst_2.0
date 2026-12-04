@@ -1,0 +1,12 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+
+meta("protector", "NTkrnl Protector");
+
+function detect() {
+    if (PE.compareEP("68........e8........c3") && PE.compareEP("68########60e8$$$$$$$$5d4555c3")) {
+        bDetected = true;
+    }
+
+    return result();
+}

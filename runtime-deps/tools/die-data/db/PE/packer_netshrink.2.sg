@@ -1,0 +1,16 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+// Enhanced: DosX
+
+meta("packer", ".netshrink");
+
+function detect() {
+    if (PE.isNet() && PE.isNetObjectPresent("\u0002\u2001")) {
+        if (PE.isNetObjectPresent("stub_2.netrsrc.resources")) {
+            sVersion = "2.9+";
+            bDetected = true;
+        }
+    }
+
+    return result();
+}

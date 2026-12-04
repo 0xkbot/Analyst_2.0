@@ -1,0 +1,22 @@
+// Detect It Easy: detection rule file
+
+// Author: DosX
+// GitHub: https://github.com/DosX-dev
+// Website: https://dosx.su
+// Telegram: @DosX_dev
+
+meta("library", "Lua Runtime");
+
+function detect() {
+    if (PE.isLibraryPresentExp(/^lua5/i)) {
+        sLang = "Lua";
+        sVersion = "5.X";
+        bDetected = true;
+    } else if (PE.isExportFunctionPresentExp(/^lua(L)?_/)) {
+        sOptions = "static"; // EAT
+        bDetected = true;
+    }
+
+
+    return result();
+}

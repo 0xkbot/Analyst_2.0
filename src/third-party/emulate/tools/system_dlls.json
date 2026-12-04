@@ -1,0 +1,749 @@
+{
+  "x86": {
+    "advapi32": {
+      "file": "advapi32.dll",
+      "version": "10.0.19041.7177",
+      "url": "https://msdl.microsoft.com/download/symbols/advapi32.dll/CE8589A87D000/advapi32.dll"
+    },
+    "bcrypt": {
+      "file": "bcrypt.dll",
+      "version": "10.0.19041.7722",
+      "url": "https://msdl.microsoft.com/download/symbols/bcrypt.dll/1FA51B5C19000/bcrypt.dll"
+    },
+    "cabinet": {
+      "file": "cabinet.dll",
+      "version": "5.0.1.1",
+      "url": "https://msdl.microsoft.com/download/symbols/cabinet.dll/3E6015E020000/cabinet.dll"
+    },
+    "comctl32": {
+      "file": "comctl32.dll",
+      "version": "5.82.19041.7722",
+      "url": "https://msdl.microsoft.com/download/symbols/comctl32.dll/13DFD7098D000/comctl32.dll"
+    },
+    "crypt32": {
+      "file": "crypt32.dll",
+      "version": "10.0.19041.7291",
+      "url": "https://msdl.microsoft.com/download/symbols/crypt32.dll/7C5EB76EFF000/crypt32.dll"
+    },
+    "dbghelp": {
+      "file": "dbghelp.dll",
+      "version": "10.0.19041.5848",
+      "url": "https://msdl.microsoft.com/download/symbols/dbghelp.dll/B61680EC1AB000/dbghelp.dll"
+    },
+    "gdi32": {
+      "file": "gdi32.dll",
+      "version": "10.0.19041.7722",
+      "url": "https://msdl.microsoft.com/download/symbols/gdi32.dll/E5A43D8E23000/gdi32.dll"
+    },
+    "imagehlp": {
+      "file": "imagehlp.dll",
+      "version": "10.0.19041.7722",
+      "url": "https://msdl.microsoft.com/download/symbols/imagehlp.dll/7F824D7C19000/imagehlp.dll"
+    },
+    "iphlpapi": {
+      "file": "iphlpapi.dll",
+      "version": "10.0.19041.3989",
+      "url": "https://msdl.microsoft.com/download/symbols/iphlpapi.dll/100CD35A32000/iphlpapi.dll"
+    },
+    "kernel32": {
+      "file": "kernel32.dll",
+      "version": "10.0.22621.2567",
+      "url": "https://msdl.microsoft.com/download/symbols/kernel32.dll/7179FEBCf0000/kernel32.dll"
+    },
+    "kernelbase": {
+      "file": "kernelbase.dll",
+      "version": "10.0.22621.2567",
+      "url": "https://msdl.microsoft.com/download/symbols/kernelbase.dll/F0CCF8DE274000/kernelbase.dll"
+    },
+    "mpr": {
+      "file": "mpr.dll",
+      "version": "10.0.19041.5363",
+      "url": "https://msdl.microsoft.com/download/symbols/mpr.dll/67DE494519000/mpr.dll"
+    },
+    "msvbvm50": {
+      "file": "msvbvm50.dll",
+      "version": "5.02.8244",
+      "url": "https://download.microsoft.com/download/vb50pro/utility/1/win98/en-us/msvbvm50.exe",
+      "member": "MSVBVM50.DLL"
+    },
+    "msvbvm60": {
+      "file": "msvbvm60.dll",
+      "version": "6.00.8176",
+      "url": "https://download.microsoft.com/download/vb60pro/install/6/win98me/en-us/vbrun60.exe",
+      "member": "msvbvm60.dll"
+    },
+    "msvcrt": {
+      "file": "msvcrt.dll",
+      "version": "7.0.19041.5363",
+      "url": "https://msdl.microsoft.com/download/symbols/msvcrt.dll/7E27562FBF000/msvcrt.dll"
+    },
+    "ncrypt": {
+      "file": "ncrypt.dll",
+      "version": "10.0.19041.7722",
+      "url": "https://msdl.microsoft.com/download/symbols/ncrypt.dll/BD8EADD521000/ncrypt.dll"
+    },
+    "netapi32": {
+      "file": "netapi32.dll",
+      "version": "10.0.19041.7722",
+      "url": "https://msdl.microsoft.com/download/symbols/netapi32.dll/187718CC14000/netapi32.dll"
+    },
+    "ntdll": {
+      "file": "ntdll.dll",
+      "version": "10.0.22621.3155",
+      "url": "https://msdl.microsoft.com/download/symbols/ntdll.dll/FC3ED07C1b1000/ntdll.dll"
+    },
+    "ole32": {
+      "file": "ole32.dll",
+      "version": "10.0.19041.6157",
+      "url": "https://msdl.microsoft.com/download/symbols/ole32.dll/2CC07C4DE3000/ole32.dll"
+    },
+    "oleaut32": {
+      "file": "oleaut32.dll",
+      "version": "10.0.19041.5363",
+      "url": "https://msdl.microsoft.com/download/symbols/oleaut32.dll/9943895596000/oleaut32.dll"
+    },
+    "oledlg": {
+      "file": "oledlg.dll",
+      "version": "10.0.19041.5856",
+      "url": "https://msdl.microsoft.com/download/symbols/oledlg.dll/6ED65D892C000/oledlg.dll"
+    },
+    "psapi": {
+      "file": "psapi.dll",
+      "version": "10.0.19041.2673",
+      "url": "https://msdl.microsoft.com/download/symbols/psapi.dll/FAC4C2CB6000/psapi.dll"
+    },
+    "rstrtmgr": {
+      "file": "rstrtmgr.dll",
+      "version": "10.0.19041.4648",
+      "url": "https://msdl.microsoft.com/download/symbols/rstrtmgr.dll/0D92808E30000/rstrtmgr.dll"
+    },
+    "secur32": {
+      "file": "secur32.dll",
+      "version": "10.0.19041.7722",
+      "url": "https://msdl.microsoft.com/download/symbols/secur32.dll/509EC3EFA000/secur32.dll"
+    },
+    "setupapi": {
+      "file": "setupapi.dll",
+      "version": "10.0.19041.7542",
+      "url": "https://msdl.microsoft.com/download/symbols/setupapi.dll/BCDD839543A000/setupapi.dll"
+    },
+    "shell32": {
+      "file": "shell32.dll",
+      "version": "10.0.19041.6396",
+      "url": "https://msdl.microsoft.com/download/symbols/shell32.dll/925120495DB000/shell32.dll"
+    },
+    "shlwapi": {
+      "file": "shlwapi.dll",
+      "version": "10.0.19041.6392",
+      "url": "https://msdl.microsoft.com/download/symbols/shlwapi.dll/23DFDC7F49000/shlwapi.dll"
+    },
+    "urlmon": {
+      "file": "urlmon.dll",
+      "version": "11.0.19041.6328",
+      "url": "https://msdl.microsoft.com/download/symbols/urlmon.dll/96B9A6E51AD000/urlmon.dll"
+    },
+    "user32": {
+      "file": "user32.dll",
+      "version": "10.0.19041.6392",
+      "url": "https://msdl.microsoft.com/download/symbols/user32.dll/1D28ABF519C000/user32.dll"
+    },
+    "userenv": {
+      "file": "userenv.dll",
+      "version": "10.0.19041.7542",
+      "url": "https://msdl.microsoft.com/download/symbols/userenv.dll/293ED2FA25000/userenv.dll"
+    },
+    "version": {
+      "file": "version.dll",
+      "version": "10.0.19041.4522",
+      "url": "https://msdl.microsoft.com/download/symbols/version.dll/2A87F70C8000/version.dll"
+    },
+    "winhttp": {
+      "file": "winhttp.dll",
+      "version": "10.0.19041.6392",
+      "url": "https://msdl.microsoft.com/download/symbols/winhttp.dll/F609AD7CCA000/winhttp.dll"
+    },
+    "wininet": {
+      "file": "wininet.dll",
+      "version": "11.0.19041.5794",
+      "url": "https://msdl.microsoft.com/download/symbols/wininet.dll/17D77827455000/wininet.dll"
+    },
+    "winmm": {
+      "file": "winmm.dll",
+      "version": "10.0.19041.7722",
+      "url": "https://msdl.microsoft.com/download/symbols/winmm.dll/CED6A1C228000/winmm.dll"
+    },
+    "winspool": {
+      "file": "winspool.drv",
+      "version": "10.0.19041.5789",
+      "url": "https://msdl.microsoft.com/download/symbols/winspool.drv/825801DC7D000/winspool.drv"
+    },
+    "wintrust": {
+      "file": "wintrust.dll",
+      "version": "10.0.19041.6389",
+      "url": "https://msdl.microsoft.com/download/symbols/wintrust.dll/97C5DC3559000/wintrust.dll"
+    },
+    "ws2_32": {
+      "file": "ws2_32.dll",
+      "version": "10.0.19041.7181",
+      "url": "https://msdl.microsoft.com/download/symbols/ws2_32.dll/03269C1C63000/ws2_32.dll"
+    },
+    "wsock32": {
+      "file": "wsock32.dll",
+      "version": "10.0.19041.630",
+      "url": "https://msdl.microsoft.com/download/symbols/wsock32.dll/4E1276388000/wsock32.dll"
+    },
+    "wtsapi32": {
+      "file": "wtsapi32.dll",
+      "version": "10.0.19041.5363",
+      "url": "https://msdl.microsoft.com/download/symbols/wtsapi32.dll/8801581FF000/wtsapi32.dll"
+    },
+    "ucrtbased": {
+      "file": "ucrtbased.dll",
+      "version": "10.0.10240.16384",
+      "url": "https://download.visualstudio.microsoft.com/download/pr/0eb09a67-0d42-44e1-aa14-4b7bb82e2246/51fb4320bb60a7220caa8b0554f55ca3/e10f8811d44b50885777f56f8272f66b.cab",
+      "member": "fil9fe71b2b54d696e78fc94b50d38e2ab9"
+    },
+    "vcruntime140d": {
+      "file": "vcruntime140d.dll",
+      "version": "14.29.30157.0",
+      "url": "https://download.visualstudio.microsoft.com/download/pr/8497e528-d106-4143-95eb-3deb1b2f4851/dcab7ec541090170681ac7ae7dc5e4599336a2ed53d0d0d2c3279ef40e93f437/Microsoft.VC.14.29.16.11.CRT.Redist.X86.base.vsix",
+      "member": "Contents/VC/Redist/MSVC/14.29.30133/debug_nonredist/x86/Microsoft.VC142.DebugCRT/vcruntime140d.dll"
+    },
+    "apisetschema": {
+      "file": "apisetschema.dll",
+      "version": "10.0.22621.1194",
+      "url": "https://msdl.microsoft.com/download/symbols/apisetschema.dll/7E7B4A4623000/apisetschema.dll"
+    },
+    "comdlg32": {
+      "file": "comdlg32.dll",
+      "version": "10.0.19041.7844",
+      "url": "https://msdl.microsoft.com/download/symbols/comdlg32.dll/F165CCABaf000/comdlg32.dll"
+    },
+    "shfolder": {
+      "file": "shfolder.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/shfolder.dll/1EEDA68F6000/shfolder.dll"
+    },
+    "combase": {
+      "file": "combase.dll",
+      "version": "10.0.22621.2567",
+      "url": "https://msdl.microsoft.com/download/symbols/combase.dll/C703750027d000/combase.dll"
+    },
+    "cryptsp": {
+      "file": "cryptsp.dll",
+      "version": "10.0.22621.3235",
+      "url": "https://msdl.microsoft.com/download/symbols/cryptsp.dll/74D9EECE15000/cryptsp.dll"
+    },
+    "dfscli": {
+      "file": "dfscli.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/dfscli.dll/C5D9A166f000/dfscli.dll"
+    },
+    "cfgmgr32": {
+      "file": "cfgmgr32.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/cfgmgr32.dll/94E510793b000/cfgmgr32.dll"
+    },
+    "win32u": {
+      "file": "win32u.dll",
+      "version": "10.0.19041.264",
+      "url": "https://msdl.microsoft.com/download/symbols/win32u.dll/55CF976818000/win32u.dll"
+    },
+    "logoncli": {
+      "file": "logoncli.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/logoncli.dll/A49AB29E31000/logoncli.dll"
+    },
+    "wkscli": {
+      "file": "wkscli.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/wkscli.dll/DBC60FBA10000/wkscli.dll"
+    },
+    "davhlpr": {
+      "file": "davhlpr.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/davhlpr.dll/BA5CD9B2a000/davhlpr.dll"
+    },
+    "dsreg": {
+      "file": "dsreg.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/dsreg.dll/AF558ED3f8000/dsreg.dll"
+    },
+    "mswsock": {
+      "file": "mswsock.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/mswsock.dll/9BD0E11252000/mswsock.dll"
+    },
+    "dpapi": {
+      "file": "dpapi.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/dpapi.dll/0E4A90588000/dpapi.dll"
+    },
+    "devrtl": {
+      "file": "devrtl.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/devrtl.dll/C4F6B84312000/devrtl.dll"
+    },
+    "sechost": {
+      "file": "sechost.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/sechost.dll/FA6D6FD275000/sechost.dll"
+    },
+    "netutils": {
+      "file": "netutils.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/netutils.dll/B02C987Ab000/netutils.dll"
+    },
+    "dsrole": {
+      "file": "dsrole.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/dsrole.dll/4644C2149000/dsrole.dll"
+    },
+    "shunimpl": {
+      "file": "shunimpl.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/shunimpl.dll/6F760B699000/shunimpl.dll"
+    },
+    "sspicli": {
+      "file": "sspicli.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/sspicli.dll/5291CDD521000/sspicli.dll"
+    },
+    "gdi32full": {
+      "file": "gdi32full.dll",
+      "version": "10.0.19041.264",
+      "url": "https://msdl.microsoft.com/download/symbols/gdi32full.dll/2446B6EFda000/gdi32full.dll"
+    },
+    "srvcli": {
+      "file": "srvcli.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/srvcli.dll/65F0F8CC1d000/srvcli.dll"
+    },
+    "dbgcore": {
+      "file": "dbgcore.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/dbgcore.dll/5352A55726000/dbgcore.dll"
+    },
+    "schedcli": {
+      "file": "schedcli.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/schedcli.dll/59C5CC959000/schedcli.dll"
+    },
+    "netjoin": {
+      "file": "netjoin.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/netjoin.dll/915FE49027000/netjoin.dll"
+    },
+    "cryptbase": {
+      "file": "cryptbase.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/cryptbase.dll/FE792954a000/cryptbase.dll"
+    },
+    "shcore": {
+      "file": "shcore.dll",
+      "version": "10.0.19041.264",
+      "url": "https://msdl.microsoft.com/download/symbols/shcore.dll/3D62048187000/shcore.dll"
+    },
+    "samcli": {
+      "file": "samcli.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/samcli.dll/C545898715000/samcli.dll"
+    },
+    "lz32": {
+      "file": "lz32.dll",
+      "version": "10.0.10240.16384",
+      "url": "https://msdl.microsoft.com/download/symbols/lz32.dll/559F3B213000/lz32.dll"
+    },
+    "netprovfw": {
+      "file": "netprovfw.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/netprovfw.dll/2EAE291C11000/netprovfw.dll"
+    },
+    "joinutil": {
+      "file": "joinutil.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/joinutil.dll/36F214AB26000/joinutil.dll"
+    },
+    "ucrtbase": {
+      "file": "ucrtbase.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/ucrtbase.dll/587BD36D120000/ucrtbase.dll"
+    },
+    "bcryptprimitives": {
+      "file": "bcryptprimitives.dll",
+      "version": "10.0.19041.7850",
+      "url": "https://msdl.microsoft.com/download/symbols/bcryptprimitives.dll/0243CFE65f000/bcryptprimitives.dll",
+      "sha256": "2ad869ef3cc8103a366110be15ee780f69f44ed31462c5bf658810cb56678396"
+    }
+  },
+  "x64": {
+    "advapi32": {
+      "file": "advapi32.dll",
+      "version": "10.0.19041.7410",
+      "url": "https://msdl.microsoft.com/download/symbols/advapi32.dll/F85996CDB1000/advapi32.dll"
+    },
+    "bcrypt": {
+      "file": "bcrypt.dll",
+      "version": "10.0.19041.7720",
+      "url": "https://msdl.microsoft.com/download/symbols/bcrypt.dll/8454F77927000/bcrypt.dll"
+    },
+    "cabinet": {
+      "file": "cabinet.dll",
+      "version": "5.0.1.1",
+      "url": "https://msdl.microsoft.com/download/symbols/cabinet.dll/572FB1DF29000/cabinet.dll"
+    },
+    "comctl32": {
+      "file": "comctl32.dll",
+      "version": "5.82.19041.6811",
+      "url": "https://msdl.microsoft.com/download/symbols/comctl32.dll/12E0E8CDB0000/comctl32.dll"
+    },
+    "crypt32": {
+      "file": "crypt32.dll",
+      "version": "10.0.19041.6157",
+      "url": "https://msdl.microsoft.com/download/symbols/crypt32.dll/53DD88F715D000/crypt32.dll"
+    },
+    "dbghelp": {
+      "file": "dbghelp.dll",
+      "version": "10.0.19041.5848",
+      "url": "https://msdl.microsoft.com/download/symbols/dbghelp.dll/B2F792ED201000/dbghelp.dll"
+    },
+    "gdi32": {
+      "file": "gdi32.dll",
+      "version": "10.0.19041.7720",
+      "url": "https://msdl.microsoft.com/download/symbols/gdi32.dll/8FDF2FA32B000/gdi32.dll"
+    },
+    "imagehlp": {
+      "file": "imagehlp.dll",
+      "version": "10.0.19041.7720",
+      "url": "https://msdl.microsoft.com/download/symbols/imagehlp.dll/6EF328B21D000/imagehlp.dll"
+    },
+    "iphlpapi": {
+      "file": "iphlpapi.dll",
+      "version": "10.0.19041.7720",
+      "url": "https://msdl.microsoft.com/download/symbols/iphlpapi.dll/A946C4043B000/iphlpapi.dll"
+    },
+    "kernel32": {
+      "file": "kernel32.dll",
+      "version": "10.0.22621.2567",
+      "url": "https://msdl.microsoft.com/download/symbols/kernel32.dll/2E35230Ec4000/kernel32.dll"
+    },
+    "kernelbase": {
+      "file": "kernelbase.dll",
+      "version": "10.0.22621.2567",
+      "url": "https://msdl.microsoft.com/download/symbols/kernelbase.dll/5A736BB83a7000/kernelbase.dll"
+    },
+    "mpr": {
+      "file": "mpr.dll",
+      "version": "10.0.19041.5607",
+      "url": "https://msdl.microsoft.com/download/symbols/mpr.dll/378BFDB11D000/mpr.dll"
+    },
+    "msvcrt": {
+      "file": "msvcrt.dll",
+      "version": "7.0.19041.5607",
+      "url": "https://msdl.microsoft.com/download/symbols/msvcrt.dll/9BF60E049E000/msvcrt.dll"
+    },
+    "ncrypt": {
+      "file": "ncrypt.dll",
+      "version": "10.0.19041.7410",
+      "url": "https://msdl.microsoft.com/download/symbols/ncrypt.dll/EE4DBC6327000/ncrypt.dll"
+    },
+    "netapi32": {
+      "file": "netapi32.dll",
+      "version": "10.0.19041.7720",
+      "url": "https://msdl.microsoft.com/download/symbols/netapi32.dll/78EF482119000/netapi32.dll"
+    },
+    "ntdll": {
+      "file": "ntdll.dll",
+      "version": "10.0.22621.3155",
+      "url": "https://msdl.microsoft.com/download/symbols/ntdll.dll/BCED4B82217000/ntdll.dll"
+    },
+    "ole32": {
+      "file": "ole32.dll",
+      "version": "10.0.19041.5915",
+      "url": "https://msdl.microsoft.com/download/symbols/ole32.dll/9F52432A12B000/ole32.dll"
+    },
+    "oleaut32": {
+      "file": "oleaut32.dll",
+      "version": "10.0.19041.5607",
+      "url": "https://msdl.microsoft.com/download/symbols/oleaut32.dll/D42EDFF1CD000/oleaut32.dll"
+    },
+    "oledlg": {
+      "file": "oledlg.dll",
+      "version": "10.0.19041.5856",
+      "url": "https://msdl.microsoft.com/download/symbols/oledlg.dll/8BAE163F38000/oledlg.dll"
+    },
+    "psapi": {
+      "file": "psapi.dll",
+      "version": "10.0.19041.7720",
+      "url": "https://msdl.microsoft.com/download/symbols/psapi.dll/5278BBAD8000/psapi.dll"
+    },
+    "rstrtmgr": {
+      "file": "rstrtmgr.dll",
+      "version": "10.0.19041.4648",
+      "url": "https://msdl.microsoft.com/download/symbols/rstrtmgr.dll/1EAF35CE39000/rstrtmgr.dll"
+    },
+    "secur32": {
+      "file": "secur32.dll",
+      "version": "10.0.19041.7720",
+      "url": "https://msdl.microsoft.com/download/symbols/secur32.dll/1660F46EC000/secur32.dll"
+    },
+    "setupapi": {
+      "file": "setupapi.dll",
+      "version": "10.0.19041.7410",
+      "url": "https://msdl.microsoft.com/download/symbols/setupapi.dll/485FB730470000/setupapi.dll"
+    },
+    "shell32": {
+      "file": "shell32.dll",
+      "version": "10.0.19041.6396",
+      "url": "https://msdl.microsoft.com/download/symbols/shell32.dll/D58121BD770000/shell32.dll"
+    },
+    "shlwapi": {
+      "file": "shlwapi.dll",
+      "version": "10.0.19041.6811",
+      "url": "https://msdl.microsoft.com/download/symbols/shlwapi.dll/7AE352905B000/shlwapi.dll"
+    },
+    "spoolss": {
+      "file": "spoolss.dll",
+      "version": "10.0.19041.7720",
+      "url": "https://msdl.microsoft.com/download/symbols/spoolss.dll/8EC5774F24000/spoolss.dll"
+    },
+    "urlmon": {
+      "file": "urlmon.dll",
+      "version": "11.0.19041.6328",
+      "url": "https://msdl.microsoft.com/download/symbols/urlmon.dll/CDE2A7C11F1000/urlmon.dll"
+    },
+    "user32": {
+      "file": "user32.dll",
+      "version": "10.0.19041.6157",
+      "url": "https://msdl.microsoft.com/download/symbols/user32.dll/B96D98FD19D000/user32.dll"
+    },
+    "userenv": {
+      "file": "userenv.dll",
+      "version": "10.0.19041.6157",
+      "url": "https://msdl.microsoft.com/download/symbols/userenv.dll/6B5606EB2E000/userenv.dll"
+    },
+    "version": {
+      "file": "version.dll",
+      "version": "10.0.19041.4106",
+      "url": "https://msdl.microsoft.com/download/symbols/version.dll/FBAFA5ACA000/version.dll"
+    },
+    "winhttp": {
+      "file": "winhttp.dll",
+      "version": "10.0.19041.7402",
+      "url": "https://msdl.microsoft.com/download/symbols/winhttp.dll/BCD3CAE910A000/winhttp.dll"
+    },
+    "wininet": {
+      "file": "wininet.dll",
+      "version": "11.0.19041.5794",
+      "url": "https://msdl.microsoft.com/download/symbols/wininet.dll/A422E41D4D6000/wininet.dll"
+    },
+    "winmm": {
+      "file": "winmm.dll",
+      "version": "10.0.19041.7720",
+      "url": "https://msdl.microsoft.com/download/symbols/winmm.dll/D4F90D5127000/winmm.dll"
+    },
+    "winspool": {
+      "file": "winspool.drv",
+      "version": "10.0.19041.5789",
+      "url": "https://msdl.microsoft.com/download/symbols/winspool.drv/BCB69B94A4000/winspool.drv"
+    },
+    "wintrust": {
+      "file": "wintrust.dll",
+      "version": "10.0.19041.6392",
+      "url": "https://msdl.microsoft.com/download/symbols/wintrust.dll/7E1B510C73000/wintrust.dll"
+    },
+    "ws2_32": {
+      "file": "ws2_32.dll",
+      "version": "10.0.19041.7660",
+      "url": "https://msdl.microsoft.com/download/symbols/ws2_32.dll/7A0D31BC6B000/ws2_32.dll"
+    },
+    "wsock32": {
+      "file": "wsock32.dll",
+      "version": "10.0.19041.508",
+      "url": "https://msdl.microsoft.com/download/symbols/wsock32.dll/56E9F92A9000/wsock32.dll"
+    },
+    "wtsapi32": {
+      "file": "wtsapi32.dll",
+      "version": "10.0.19041.5607",
+      "url": "https://msdl.microsoft.com/download/symbols/wtsapi32.dll/4ACF86BD14000/wtsapi32.dll"
+    },
+    "ucrtbased": {
+      "file": "ucrtbased.dll",
+      "version": "10.0.10240.16384",
+      "url": "https://download.visualstudio.microsoft.com/download/pr/438d4d4a-c23f-47a7-9cab-ad2eb63ad33f/58d8642a21fcbfa9421577b230cc7a11/05254f60ea43b4e3959b17cdb03268c0.cab",
+      "member": "fila32b2692a1c0a67b5fbf0d4fe6db1bcb"
+    },
+    "vcruntime140d": {
+      "file": "vcruntime140d.dll",
+      "version": "14.29.30157.0",
+      "url": "https://download.visualstudio.microsoft.com/download/pr/8497e528-d106-4143-95eb-3deb1b2f4851/3f0224c4057b189e2f05aa1e14ccff8f5c8af1e597b45c070b724db4429a5f53/Microsoft.VC.14.29.16.11.CRT.Redist.X64.base.vsix",
+      "member": "Contents/VC/Redist/MSVC/14.29.30133/debug_nonredist/x64/Microsoft.VC142.DebugCRT/vcruntime140d.dll"
+    },
+    "apisetschema": {
+      "file": "apisetschema.dll",
+      "version": "10.0.22621.1194",
+      "url": "https://msdl.microsoft.com/download/symbols/apisetschema.dll/7E7B4A4623000/apisetschema.dll"
+    },
+    "comdlg32": {
+      "file": "comdlg32.dll",
+      "version": "10.0.19041.7844",
+      "url": "https://msdl.microsoft.com/download/symbols/comdlg32.dll/4451CB18da000/comdlg32.dll"
+    },
+    "shfolder": {
+      "file": "shfolder.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/shfolder.dll/7A8AF93B7000/shfolder.dll"
+    },
+    "combase": {
+      "file": "combase.dll",
+      "version": "10.0.22621.2567",
+      "url": "https://msdl.microsoft.com/download/symbols/combase.dll/B4EC9250389000/combase.dll"
+    },
+    "cryptsp": {
+      "file": "cryptsp.dll",
+      "version": "10.0.22621.3209",
+      "url": "https://msdl.microsoft.com/download/symbols/cryptsp.dll/BEFE347B1b000/cryptsp.dll"
+    },
+    "dfscli": {
+      "file": "dfscli.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/dfscli.dll/D7BF438415000/dfscli.dll"
+    },
+    "cfgmgr32": {
+      "file": "cfgmgr32.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/cfgmgr32.dll/38101BC74d000/cfgmgr32.dll"
+    },
+    "win32u": {
+      "file": "win32u.dll",
+      "version": "10.0.19041.264",
+      "url": "https://msdl.microsoft.com/download/symbols/win32u.dll/DE34AE5C22000/win32u.dll"
+    },
+    "logoncli": {
+      "file": "logoncli.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/logoncli.dll/A0FF722642000/logoncli.dll"
+    },
+    "wkscli": {
+      "file": "wkscli.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/wkscli.dll/55D46A4F17000/wkscli.dll"
+    },
+    "davhlpr": {
+      "file": "davhlpr.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/davhlpr.dll/EFCFFBA9d000/davhlpr.dll"
+    },
+    "dsreg": {
+      "file": "dsreg.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/dsreg.dll/D16C82E1130000/dsreg.dll"
+    },
+    "mswsock": {
+      "file": "mswsock.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/mswsock.dll/3B8598E06a000/mswsock.dll"
+    },
+    "dpapi": {
+      "file": "dpapi.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/dpapi.dll/9F816261a000/dpapi.dll"
+    },
+    "devrtl": {
+      "file": "devrtl.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/devrtl.dll/7C94183B14000/devrtl.dll"
+    },
+    "sechost": {
+      "file": "sechost.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/sechost.dll/E8BA1ACA9b000/sechost.dll"
+    },
+    "netutils": {
+      "file": "netutils.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/netutils.dll/D1D7082Ac000/netutils.dll"
+    },
+    "dsrole": {
+      "file": "dsrole.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/dsrole.dll/2E94E3F4a000/dsrole.dll"
+    },
+    "shunimpl": {
+      "file": "shunimpl.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/shunimpl.dll/AB1BD977a000/shunimpl.dll"
+    },
+    "sspicli": {
+      "file": "sspicli.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/sspicli.dll/FC35E80B31000/sspicli.dll"
+    },
+    "gdi32full": {
+      "file": "gdi32full.dll",
+      "version": "10.0.19041.264",
+      "url": "https://msdl.microsoft.com/download/symbols/gdi32full.dll/4434566B109000/gdi32full.dll"
+    },
+    "srvcli": {
+      "file": "srvcli.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/srvcli.dll/7C73173B28000/srvcli.dll"
+    },
+    "dbgcore": {
+      "file": "dbgcore.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/dbgcore.dll/26FBF8CD2c000/dbgcore.dll"
+    },
+    "schedcli": {
+      "file": "schedcli.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/schedcli.dll/B3C02939b000/schedcli.dll"
+    },
+    "netjoin": {
+      "file": "netjoin.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/netjoin.dll/6062D62A2e000/netjoin.dll"
+    },
+    "cryptbase": {
+      "file": "cryptbase.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/cryptbase.dll/1FE12AAAc000/cryptbase.dll"
+    },
+    "shcore": {
+      "file": "shcore.dll",
+      "version": "10.0.19041.264",
+      "url": "https://msdl.microsoft.com/download/symbols/shcore.dll/53E94636ae000/shcore.dll"
+    },
+    "samcli": {
+      "file": "samcli.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/samcli.dll/844AF56919000/samcli.dll"
+    },
+    "lz32": {
+      "file": "lz32.dll",
+      "version": "10.0.10240.16384",
+      "url": "https://msdl.microsoft.com/download/symbols/lz32.dll/559F38B93000/lz32.dll"
+    },
+    "netprovfw": {
+      "file": "netprovfw.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/netprovfw.dll/EC6C9B3115000/netprovfw.dll"
+    },
+    "joinutil": {
+      "file": "joinutil.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/joinutil.dll/6798F4162b000/joinutil.dll"
+    },
+    "ucrtbase": {
+      "file": "ucrtbase.dll",
+      "version": "10.0.19041.1",
+      "url": "https://msdl.microsoft.com/download/symbols/ucrtbase.dll/BD1E2564100000/ucrtbase.dll"
+    },
+    "bcryptprimitives": {
+      "file": "bcryptprimitives.dll",
+      "version": "10.0.19041.7850",
+      "url": "https://msdl.microsoft.com/download/symbols/bcryptprimitives.dll/D9424A7282000/bcryptprimitives.dll",
+      "sha256": "b760393d834bd37ce86a0949e8a78f532b2697e4e4e5f7c269300b01685ad5cd"
+    }
+  }
+}

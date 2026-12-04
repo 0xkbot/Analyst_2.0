@@ -1,0 +1,26 @@
+// Detect It Easy: detection rule file
+
+// UPX whose "UPX!" magic, section names, entry point or import table were altered: the main rule misses it,
+// but the 32-byte PackHeader still carries its own checksum. upx looks for it in the same window.
+meta("packer", "UPX");
+
+function detect() {
+    if (_isResultPresent("packer", "UPX") || PE.getNumberOfSections() < 3) return result();
+    var nStart = Math.max(PE.section[1].FileOffset - 64, 0);
+    var nLast = Math.min(nStart + 1024, PE.getSize()) - 32;
+    for (var nOffset = nStart; nOffset <= nLast; nOffset++) {
+        var nVersion = PE.readByte(nOffset + 4), nFormat = PE.readByte(nOffset + 5);
+        // version 10+ carries the checksum; 9 = win32/pe, 36 = win64/pe
+        if (nVersion < 10 || nVersion > 14 || (nFormat != 9 && nFormat != 36)) continue;
+        var nSum = 0;
+        for (var i = 4; i < 31; i++) nSum += PE.readByte(nOffset + i);
+        if (nSum % 251 != PE.readByte(nOffset + 31)) continue;
+        var nUncompressed = PE.readDword(nOffset + 16), nCompressed = PE.readDword(nOffset + 20);
+        if (nCompressed == 0 || nCompressed >= nUncompressed || nCompressed >= PE.getSize()) continue;
+        sOptions = "modified";
+        bDetected = true;
+        break;
+    }
+
+    return result();
+}

@@ -1,0 +1,8 @@
+#!/bin/sh
+# jadx CLI：发行包里只有一个 all-in-one jar，入口类是 jadx.cli.JadxCLI（jar 自己的 Main-Class 是 GUI，直接 -jar 会起 Swing）。
+# 调用方（units/jvm）提供 LC_ALL 与 HOME；没有 PATH，运行时与 jar 全部按 ${0%/*} 相对定位。
+# JVM 选项照抄发行包的 bin/jadx。
+tools_dir="${0%/*}"
+exec "$tools_dir/java-runtime/bin/java" -XX:+IgnoreUnrecognizedVMOptions -Xms256M -XX:MaxRAMPercentage=70.0 \
+  -XX:ParallelGCThreads=3 -Djdk.util.zip.disableZip64ExtraFieldValidation=true --enable-native-access=ALL-UNNAMED \
+  -cp "$tools_dir/jadx-data/jadx-1.5.6-all.jar" jadx.cli.JadxCLI "$@"

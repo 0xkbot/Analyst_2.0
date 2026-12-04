@@ -1,0 +1,12 @@
+#!/bin/sh
+# apksigner：调用方传的首个参数是 -JXmx256M（Android 原壳脚本的约定），照原样翻成 java 的 -Xmx256M。
+tools_dir="${0%/*}"
+java_options=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -J*) java_options="$java_options -${1#-J}"; shift ;;
+    *) break ;;
+  esac
+done
+exec "$tools_dir/java-runtime/bin/java" $java_options \
+  -jar "$tools_dir/android-data/build-tools/34.0.0/lib/apksigner.jar" "$@"

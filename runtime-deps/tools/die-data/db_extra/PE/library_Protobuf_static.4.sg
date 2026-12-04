@@ -1,0 +1,30 @@
+// Detect It Easy: detection rule file
+
+// 静态链接的 C++ Protocol Buffers（主库 library_Google_ProtoBuf 认的是 .NET 程序集，与此无关）。
+// 以下库内固定文本任一即报：
+//   coded_stream.cc 的 "A protocol message was rejected because it was too big"、
+//   message_lite.cc 的 "exceeded maximum protobuf size of 2GB"（两条 lite 运行时也有，3.x 到 3x 版都在）；
+//   3.21 及以前 common.cc 的版本校验文字 "of the Protocol Buffer runtime library" 与日志格式 "[libprotobuf %s %s:%d] %s"。
+// 版本校验用整数常量，二进制里没有版本文本，不报版本。只扫 .rdata 前 16 MB。
+
+meta("library", "Protobuf");
+
+function detect() {
+    if (PE.isLibraryPresentExp(/libprotobuf/i)) {
+        return result();
+    }
+    var section = PE.section[".rdata"];
+    if (!section) {
+        return result();
+    }
+    var size = Math.min(section.FileSize, 0x1000000);
+    var markers = ["A protocol message was rejected because it was too big", "exceeded maximum protobuf size of 2GB",
+                   "of the Protocol Buffer runtime library", "[libprotobuf %s %s:%d] %s"];
+    for (var i = 0; i < markers.length && !bDetected; i++) {
+        if (PE.findString(section.FileOffset, size, markers[i]) != -1) {
+            bDetected = true;
+            sOptions = "static";
+        }
+    }
+    return result();
+}

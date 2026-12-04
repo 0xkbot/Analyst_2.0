@@ -1,0 +1,51 @@
+// Detect It Easy: detection rule file
+
+// install4j Windows installer. The exe4j launcher stores its configuration at the start of the overlay: the magic
+// D5 13 E4 E8, then either a type dword (1 for an installer, followed by 12 more header bytes; 0 for a plain exe4j
+// launcher) or, in builds up to 2010, the entry count directly. The entries are {dword key, dword length, bytes};
+// only an installer lists the files its launcher unpacks (key 2003), so that entry is the evidence. The main database
+// rule matches entry-point bytes of a few builds and misses, among others, 64-bit and MinGW-built launchers.
+
+meta("installer", "Install4j Installer");
+
+const MAX_ENTRIES = 0x1000;
+const LAUNCHER_FILES_KEY = 2003;
+
+function detect() {
+    if (!PE.isOverlayPresent()) {
+        return result();
+    }
+    var nOffset = PE.getOverlayOffset();
+    var nSize = PE.getSize();
+    if (nOffset + 12 > nSize || !PE.compare("D513E4E8", nOffset)) {
+        return result();
+    }
+    var nType = PE.readDword(nOffset + 4);
+    if (nType == 0) {
+        return result();
+    }
+    var nPosition = nType == 1 ? nOffset + 20 : nOffset + 4;
+    if (nPosition + 4 > nSize) {
+        return result();
+    }
+    var nCount = PE.readDword(nPosition);
+    nPosition += 4;
+    if (nCount == 0 || nCount > MAX_ENTRIES) {
+        return result();
+    }
+    for (var i = 0; i < nCount; i++) {
+        if (nPosition + 8 > nSize) {
+            return result();
+        }
+        var nKey = PE.readDword(nPosition);
+        var nLength = PE.readDword(nPosition + 4);
+        nPosition += 8 + nLength;
+        if (nPosition > nSize) {
+            return result();
+        }
+        if (nKey == LAUNCHER_FILES_KEY && nLength > 0) {
+            bDetected = true;
+        }
+    }
+    return result();
+}

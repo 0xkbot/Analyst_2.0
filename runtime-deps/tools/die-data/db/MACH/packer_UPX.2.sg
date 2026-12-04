@@ -1,0 +1,18 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+
+// https://upx.github.io/
+meta("packer", "UPX");
+
+function detect() {
+    if (MACH.getNumberOfSections() == 2) {
+        var nTail = Math.min(0x10000, MACH.getSize());
+        var nOffset = MACH.findString(MACH.getSize() - nTail, nTail, "$Id: UPX");
+        if (nOffset != -1) {
+            sVersion = MACH.getString(nOffset + 9, 4);
+            bDetected = true;
+        }
+    }
+
+    return result();
+}

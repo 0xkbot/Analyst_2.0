@@ -1,0 +1,15 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+
+// https://ntcore.com/phoenix-protector/
+meta("protector", "Phoenix");
+
+function detect() {
+    if (PE.isNet()) {
+        if (PE.compareEP_NET("1b3002001c00000000000000280100000a280200000add01000000dc28070000")) {
+            bDetected = true;
+        }
+    }
+
+    return result();
+}

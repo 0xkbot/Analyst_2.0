@@ -1,0 +1,40 @@
+// Detect It Easy: detection rule file
+
+// .NET single-file bundle (PublishSingleFile) on a Windows apphost. The apphost carries a placeholder in .data: an
+// 8-byte bundle header offset followed by the 32-byte signature SHA-256(".net core bundle"). The SDK writes the header
+// offset when it appends the embedded files and the manifest after the image; a plain apphost keeps the offset at 0.
+// The header starts with the bundle major version (1 for .NET Core 3.x, 2 for .NET 5, 6 from .NET 6 on) and minor 0.
+// The main database has no rule for the bundle itself.
+
+meta("packer", ".NET Single-File Bundle");
+
+const BUNDLE_SIGNATURE = "8B1202B96A612038727B930214D7A03213F5B9E6EFAE3318EE3B2DCE24B36AAE";
+const WINDOW_SIZE = 0x10000;
+
+function detect() {
+    var dataSection = PE.section[".data"];
+    if (!dataSection || !PE.isOverlayPresent()) {
+        return result();
+    }
+    var nWindowStart = dataSection.FileOffset;
+    var nWindowEnd = nWindowStart + Math.min(WINDOW_SIZE, dataSection.FileSize);
+    var nSize = PE.getSize();
+    var nOverlay = PE.getOverlayOffset();
+    // A decoy copy of the signature with a zero offset may precede the real placeholder: check every occurrence.
+    var nSignature = PE.findSignature(nWindowStart, nWindowEnd - nWindowStart, BUNDLE_SIGNATURE);
+    while (nSignature != -1) {
+        // The header offset is an int64; a valid one is below the file size, so its high dword is 0.
+        var nHeaderOffset = nSignature >= 8 ? PE.readDword(nSignature - 8) : 0;
+        if (nSignature >= 8 && PE.readDword(nSignature - 4) == 0 && nHeaderOffset >= nOverlay && nHeaderOffset + 12 <= nSize) {
+            var nMajor = PE.readDword(nHeaderOffset);
+            if ((nMajor == 1 || nMajor == 2 || nMajor == 6) && PE.readDword(nHeaderOffset + 4) == 0) {
+                bDetected = true;
+                sVersion = nMajor + ".0";
+                return result();
+            }
+        }
+        var nNext = nSignature + 1;
+        nSignature = nNext < nWindowEnd ? PE.findSignature(nNext, nWindowEnd - nNext, BUNDLE_SIGNATURE) : -1;
+    }
+    return result();
+}

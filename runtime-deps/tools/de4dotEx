@@ -1,0 +1,3 @@
+#!/bin/sh
+# de4dotEx：self-contained net8.0 发布（apphost 自带运行时），不依赖宿主 dotnet，也不需要 PATH。
+exec "${0%/*}/de4dot-data/de4dot" "$@"

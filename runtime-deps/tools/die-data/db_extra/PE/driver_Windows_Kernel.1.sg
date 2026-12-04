@@ -1,0 +1,37 @@
+// Detect It Easy: detection rule file
+
+// Windows kernel-mode driver. The main database has no rule for this role: it only tags a
+// handful of 32-bit MSVC driver entry points as an option of the compiler result, so a modern
+// x64 KMDF driver comes back with nothing but linker/compiler/OS lines. The role is decided
+// by two structural facts the loader itself relies on: the Native subsystem (no Win32
+// subsystem to run under) and an import of a kernel-mode module. Native-subsystem user-mode
+// images (smss.exe, csrss.exe, autochk.exe) import ntdll.dll instead of these modules, so the
+// import check keeps them out.
+
+meta("driver", "Windows Kernel");
+
+var aKernelModules = ["ntoskrnl.exe", "hal.dll", "ndis.sys", "wdfldr.sys", "fltmgr.sys",
+                      "ksecdd.sys", "netio.sys", "fwpkclnt.sys", "tdi.sys", "storport.sys",
+                      "scsiport.sys", "ataport.sys", "classpnp.sys", "usbd.sys", "hidclass.sys",
+                      "ks.sys", "portcls.sys", "win32k.sys", "cng.sys", "bootvid.dll", "kdcom.dll"];
+
+function detect() {
+    if (!PE.isDriver()) {
+        return result();
+    }
+
+    var aFound = [];
+    for (var i = 0; i < aKernelModules.length; i++) {
+        // isLibraryPresent compares case-insensitively; isLibraryPresentExp has no (?i) and returns null.
+        if (PE.isLibraryPresent(aKernelModules[i])) {
+            aFound.push(aKernelModules[i]);
+        }
+    }
+
+    if (aFound.length) {
+        sOptions = aFound.join(", ");
+        bDetected = true;
+    }
+
+    return result();
+}

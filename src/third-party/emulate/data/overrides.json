@@ -1,0 +1,542 @@
+{
+  "modules": {
+    "ws2_32": {
+      "prototypes": {
+        "connect": {
+          "convention": "stdcall",
+          "parameters": [
+            {
+              "direction": "in",
+              "name": "s",
+              "type": "uintptr"
+            },
+            {
+              "direction": "in",
+              "name": "name",
+              "type": "sockaddr"
+            },
+            {
+              "direction": "in",
+              "name": "namelen",
+              "type": "int32"
+            }
+          ],
+          "return_type": "int32"
+        },
+        "bind": {
+          "convention": "stdcall",
+          "parameters": [
+            {
+              "direction": "in",
+              "name": "s",
+              "type": "uintptr"
+            },
+            {
+              "direction": "in",
+              "name": "name",
+              "type": "sockaddr"
+            },
+            {
+              "direction": "in",
+              "name": "namelen",
+              "type": "int32"
+            }
+          ],
+          "return_type": "int32"
+        },
+        "sendto": {
+          "convention": "stdcall",
+          "parameters": [
+            {
+              "direction": "in",
+              "name": "s",
+              "type": "uintptr"
+            },
+            {
+              "direction": "in",
+              "name": "buf",
+              "type": "ansi_text"
+            },
+            {
+              "direction": "in",
+              "name": "len",
+              "type": "int32"
+            },
+            {
+              "direction": "in",
+              "name": "flags",
+              "type": "int32"
+            },
+            {
+              "direction": "in",
+              "name": "to",
+              "type": "sockaddr"
+            },
+            {
+              "direction": "in",
+              "name": "tolen",
+              "type": "int32"
+            }
+          ],
+          "return_type": "int32"
+        },
+        "WSAConnect": {
+          "convention": "stdcall",
+          "parameters": [
+            {
+              "direction": "in",
+              "name": "s",
+              "type": "uintptr"
+            },
+            {
+              "direction": "in",
+              "name": "name",
+              "type": "sockaddr"
+            },
+            {
+              "direction": "in",
+              "name": "namelen",
+              "type": "int32"
+            },
+            {
+              "direction": "in",
+              "name": "lpCallerData",
+              "type": "pointer"
+            },
+            {
+              "direction": "out",
+              "name": "lpCalleeData",
+              "type": "pointer"
+            },
+            {
+              "direction": "in",
+              "name": "lpSQOS",
+              "type": "pointer"
+            },
+            {
+              "direction": "in",
+              "name": "lpGQOS",
+              "type": "pointer"
+            }
+          ],
+          "return_type": "int32"
+        },
+        "WSASendTo": {
+          "convention": "stdcall",
+          "parameters": [
+            {
+              "direction": "in",
+              "name": "s",
+              "type": "uintptr"
+            },
+            {
+              "direction": "in",
+              "name": "lpBuffers",
+              "type": "pointer"
+            },
+            {
+              "direction": "in",
+              "name": "dwBufferCount",
+              "type": "uint32"
+            },
+            {
+              "direction": "out",
+              "name": "lpNumberOfBytesSent",
+              "type": "pointer"
+            },
+            {
+              "direction": "in",
+              "name": "dwFlags",
+              "type": "uint32"
+            },
+            {
+              "direction": "in",
+              "name": "lpTo",
+              "type": "sockaddr"
+            },
+            {
+              "direction": "in",
+              "name": "iTolen",
+              "type": "int32"
+            },
+            {
+              "direction": "inout",
+              "name": "lpOverlapped",
+              "type": "pointer"
+            },
+            {
+              "direction": "in",
+              "name": "lpCompletionRoutine",
+              "type": "pointer"
+            }
+          ],
+          "return_type": "int32"
+        }
+      }
+    },
+    "advapi32": {
+      "prototypes": {
+        "RegSetValueExW": {
+          "convention": "stdcall",
+          "parameters": [
+            {
+              "direction": "in",
+              "name": "hKey",
+              "type": "intptr"
+            },
+            {
+              "direction": "in",
+              "name": "lpValueName",
+              "type": "wide_text"
+            },
+            {
+              "direction": "in",
+              "name": "Reserved",
+              "type": "uint32"
+            },
+            {
+              "direction": "in",
+              "name": "dwType",
+              "type": "uint32"
+            },
+            {
+              "direction": "in",
+              "name": "lpData",
+              "type": "wide_text"
+            },
+            {
+              "direction": "in",
+              "name": "cbData",
+              "type": "uint32"
+            }
+          ],
+          "return_type": "uint32"
+        },
+        "RegSetKeyValueA": {
+          "convention": "stdcall",
+          "parameters": [
+            {
+              "direction": "in",
+              "name": "hKey",
+              "type": "intptr"
+            },
+            {
+              "direction": "in",
+              "name": "lpSubKey",
+              "type": "ansi_text"
+            },
+            {
+              "direction": "in",
+              "name": "lpValueName",
+              "type": "ansi_text"
+            },
+            {
+              "direction": "in",
+              "name": "dwType",
+              "type": "uint32"
+            },
+            {
+              "direction": "in",
+              "name": "lpData",
+              "type": "ansi_text"
+            },
+            {
+              "direction": "in",
+              "name": "cbData",
+              "type": "uint32"
+            }
+          ],
+          "return_type": "uint32"
+        },
+        "RegSetKeyValueW": {
+          "convention": "stdcall",
+          "parameters": [
+            {
+              "direction": "in",
+              "name": "hKey",
+              "type": "intptr"
+            },
+            {
+              "direction": "in",
+              "name": "lpSubKey",
+              "type": "wide_text"
+            },
+            {
+              "direction": "in",
+              "name": "lpValueName",
+              "type": "wide_text"
+            },
+            {
+              "direction": "in",
+              "name": "dwType",
+              "type": "uint32"
+            },
+            {
+              "direction": "in",
+              "name": "lpData",
+              "type": "wide_text"
+            },
+            {
+              "direction": "in",
+              "name": "cbData",
+              "type": "uint32"
+            }
+          ],
+          "return_type": "uint32"
+        }
+      }
+    },
+    "ucrtbased": {
+      "prototypes": {
+        "__stdio_common_vsprintf_s": {
+          "convention": "cdecl",
+          "return_type": "int32",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "uint64",
+              "direction": "in"
+            },
+            {
+              "name": "buffer",
+              "type": "pointer",
+              "direction": "in"
+            },
+            {
+              "name": "buffer_count",
+              "type": "uintptr",
+              "direction": "in"
+            },
+            {
+              "name": "format",
+              "type": "ansi_text",
+              "direction": "in"
+            },
+            {
+              "name": "locale",
+              "type": "pointer",
+              "direction": "in"
+            },
+            {
+              "name": "arglist",
+              "type": "pointer",
+              "direction": "in"
+            }
+          ]
+        },
+        "_wmakepath_s": {
+          "convention": "cdecl",
+          "return_type": "int32",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "pointer",
+              "direction": "in"
+            },
+            {
+              "name": "size",
+              "type": "uintptr",
+              "direction": "in"
+            },
+            {
+              "name": "drive",
+              "type": "wide_text",
+              "direction": "in"
+            },
+            {
+              "name": "directory",
+              "type": "wide_text",
+              "direction": "in"
+            },
+            {
+              "name": "filename",
+              "type": "wide_text",
+              "direction": "in"
+            },
+            {
+              "name": "extension",
+              "type": "wide_text",
+              "direction": "in"
+            }
+          ]
+        },
+        "_wsplitpath_s": {
+          "convention": "cdecl",
+          "return_type": "int32",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "wide_text",
+              "direction": "in"
+            },
+            {
+              "name": "drive",
+              "type": "pointer",
+              "direction": "in"
+            },
+            {
+              "name": "drive_count",
+              "type": "uintptr",
+              "direction": "in"
+            },
+            {
+              "name": "directory",
+              "type": "pointer",
+              "direction": "in"
+            },
+            {
+              "name": "directory_count",
+              "type": "uintptr",
+              "direction": "in"
+            },
+            {
+              "name": "filename",
+              "type": "pointer",
+              "direction": "in"
+            },
+            {
+              "name": "filename_count",
+              "type": "uintptr",
+              "direction": "in"
+            },
+            {
+              "name": "extension",
+              "type": "pointer",
+              "direction": "in"
+            },
+            {
+              "name": "extension_count",
+              "type": "uintptr",
+              "direction": "in"
+            }
+          ]
+        },
+        "wcscpy_s": {
+          "convention": "cdecl",
+          "return_type": "int32",
+          "parameters": [
+            {
+              "name": "destination",
+              "type": "pointer",
+              "direction": "in"
+            },
+            {
+              "name": "size",
+              "type": "uintptr",
+              "direction": "in"
+            },
+            {
+              "name": "source",
+              "type": "wide_text",
+              "direction": "in"
+            }
+          ]
+        },
+        "strcpy_s": {
+          "convention": "cdecl",
+          "return_type": "int32",
+          "parameters": [
+            {
+              "name": "destination",
+              "type": "pointer",
+              "direction": "in"
+            },
+            {
+              "name": "size",
+              "type": "uintptr",
+              "direction": "in"
+            },
+            {
+              "name": "source",
+              "type": "ansi_text",
+              "direction": "in"
+            }
+          ]
+        },
+        "strcat_s": {
+          "convention": "cdecl",
+          "return_type": "int32",
+          "parameters": [
+            {
+              "name": "destination",
+              "type": "pointer",
+              "direction": "in"
+            },
+            {
+              "name": "size",
+              "type": "uintptr",
+              "direction": "in"
+            },
+            {
+              "name": "source",
+              "type": "ansi_text",
+              "direction": "in"
+            }
+          ]
+        },
+        "_CrtDbgReport": {
+          "convention": "cdecl",
+          "return_type": "int32",
+          "parameters": [
+            {
+              "name": "report_type",
+              "type": "int32",
+              "direction": "in"
+            },
+            {
+              "name": "filename",
+              "type": "ansi_text",
+              "direction": "in"
+            },
+            {
+              "name": "line",
+              "type": "int32",
+              "direction": "in"
+            },
+            {
+              "name": "module_name",
+              "type": "ansi_text",
+              "direction": "in"
+            },
+            {
+              "name": "format",
+              "type": "ansi_text",
+              "direction": "in"
+            }
+          ]
+        },
+        "_CrtDbgReportW": {
+          "convention": "cdecl",
+          "return_type": "int32",
+          "parameters": [
+            {
+              "name": "report_type",
+              "type": "int32",
+              "direction": "in"
+            },
+            {
+              "name": "filename",
+              "type": "wide_text",
+              "direction": "in"
+            },
+            {
+              "name": "line",
+              "type": "int32",
+              "direction": "in"
+            },
+            {
+              "name": "module_name",
+              "type": "wide_text",
+              "direction": "in"
+            },
+            {
+              "name": "format",
+              "type": "wide_text",
+              "direction": "in"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

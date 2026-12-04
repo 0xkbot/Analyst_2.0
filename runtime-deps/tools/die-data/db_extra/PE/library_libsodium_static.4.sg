@@ -1,0 +1,20 @@
+// Detect It Easy: detection rule file
+
+// 静态链接的 libsodium。库里几乎没有字符串，只认 randombytes.c 中 randombytes_buf_deterministic 的 12 字节 nonce 数组
+// "LibsodiumDRG"（库独有文本）。随机源实现名 "sysrandom" 是普通单词，不作依据；未链入该数组的构建认不出。
+// 库不在常量里记版本号（版本只经 sodium_version_string 返回），不报版本。只扫 .rdata 前 16 MB。
+
+meta("library", "libsodium");
+
+function detect() {
+    var section = PE.section[".rdata"];
+    if (!section) {
+        return result();
+    }
+    var size = Math.min(section.FileSize, 0x1000000);
+    if (PE.findString(section.FileOffset, size, "LibsodiumDRG") != -1) {
+        sOptions = "static";
+        bDetected = true;
+    }
+    return result();
+}

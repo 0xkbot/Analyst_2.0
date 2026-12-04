@@ -1,0 +1,93 @@
+"""Public resource/service interception, independent of native code admission.
+
+These names select *services*, never functions allowed to execute. Every other
+address in a real executable image runs on the CPU, including unknown exports
+and private helpers. Whole user DLLs keep their own data and lifecycle.
+"""
+
+SERVICE_MODULES = frozenset({"ntdll", "kernelbase", "kernel32"})
+
+# Stateful operations must use GuestState and the existing kernel lifecycle.
+_NT_SERVICES = frozenset("""
+RtlCreateHeap RtlDestroyHeap RtlAllocateHeap RtlReAllocateHeap RtlFreeHeap RtlSizeHeap RtlSetHeapInformation
+NtAllocateVirtualMemory ZwAllocateVirtualMemory NtProtectVirtualMemory ZwProtectVirtualMemory
+NtFreeVirtualMemory ZwFreeVirtualMemory NtQueryVirtualMemory
+NtOpenFile ZwOpenFile NtCreateFile ZwCreateFile NtReadFile ZwReadFile NtWriteFile ZwWriteFile
+NtClose ZwClose NtSetInformationFile ZwSetInformationFile NtQueryInformationFile
+NtQueryVolumeInformationFile NtQueryAttributesFile NtQueryFullAttributesFile NtDeviceIoControlFile
+NtOpenSection ZwOpenSection NtCreateSection NtMapViewOfSection ZwMapViewOfSection
+NtUnmapViewOfSection ZwUnmapViewOfSection
+LdrLoadDll LdrGetDllHandle LdrGetProcedureAddress LdrResolveDelayLoadedAPI RtlPcToFileHeader
+LdrDisableThreadCalloutsForDll
+RtlGetSearchPath RtlReleasePath
+RtlDosPathNameToNtPathName_U RtlDosPathNameToNtPathName_U_WithStatus RtlFreeUnicodeString
+RtlDosPathNameToRelativeNtPathName_U_WithStatus RtlReleaseRelativeName
+RtlInitializeCriticalSection RtlInitializeCriticalSectionAndSpinCount RtlInitializeCriticalSectionEx
+RtlEnterCriticalSection RtlLeaveCriticalSection RtlDeleteCriticalSection RtlTryEnterCriticalSection
+RtlInitializeSRWLock RtlAcquireSRWLockExclusive RtlReleaseSRWLockExclusive
+RtlAcquireSRWLockShared RtlReleaseSRWLockShared RtlTryAcquireSRWLockExclusive RtlTryAcquireSRWLockShared
+RtlRunOnceInitialize RtlRunOnceBeginInitialize RtlRunOnceComplete
+RtlQueryPerformanceCounter RtlQueryPerformanceFrequency NtQuerySystemTime ZwQuerySystemTime
+NtQueryPerformanceCounter
+NtDelayExecution ZwDelayExecution
+NtCreateSemaphore NtReleaseSemaphore NtQuerySemaphore
+NtCreateEvent
+NtSetEvent NtResetEvent
+NtWaitForSingleObject NtWaitForMultipleObjects
+NtQueryInformationProcess NtSetInformationProcess NtQueryInformationThread NtSetInformationThread
+NtQueryInformationToken NtQueryDebugFilterState
+NtQuerySystemInformation ZwQuerySystemInformation NtQueryObject ZwQueryObject NtWow64IsProcessorFeaturePresent
+NtConnectPort NtRequestWaitReplyPort NtWow64CsrClientConnectToServer
+NtWow64CsrClientCallServer NtWow64CsrGetProcessId
+NtQueryWnfStateData
+NtOpenProcessToken
+NtAccessCheck
+NtManageHotPatch
+NtTraceEvent NtDuplicateObject
+NtQueryWnfStateNameInformation NtRaiseHardError RtlLockHeap RtlUnlockHeap
+RtlSetUserValueHeap RtlGetUserInfoHeap RtlSetUserFlagsHeap
+RtlQueryInformationActivationContext NtAllocateVirtualMemoryEx
+NtInitializeNlsFiles NtGetNlsSectionPtr NtQueryDefaultLocale
+NtOpenKey NtQueryValueKey NtCreateDebugObject ZwCreateDebugObject
+RtlDllShutdownInProgress RtlExitUserThread RtlExitUserProcess NtTerminateProcess
+RtlAddVectoredExceptionHandler RtlRemoveVectoredExceptionHandler
+RtlAddVectoredContinueHandler RtlRemoveVectoredContinueHandler
+RtlRaiseException RtlUnwind RtlUnwindEx RtlCaptureContext RtlVirtualUnwind
+RtlLookupFunctionEntry RtlAddFunctionTable RtlDeleteFunctionTable __C_specific_handler
+EtwRegisterTraceGuidsW EtwUnregisterTraceGuids
+EtwEventRegister EtwEventUnregister
+""".split())
+
+# Residual Win32 adapters: loader/lifecycle and persona inputs have no complete
+# native bootstrap yet. In particular, NLS tables are not implied by a code-page
+# number. These adapters reuse the same resource state, not Win32-only objects.
+_WIN32_SERVICES = frozenset("""
+LoadLibraryA LoadLibraryW LoadLibraryExA LoadLibraryExW FreeLibrary
+HeapCreate
+LocalAlloc LocalFree LocalReAlloc LocalSize
+GetModuleHandleA GetModuleHandleW GetModuleHandleExW
+GetModuleFileNameA GetModuleFileNameW GetProcAddress
+GetCommandLineA GetCommandLineW GetEnvironmentStrings GetEnvironmentStringsA GetEnvironmentStringsW
+FreeEnvironmentStringsA FreeEnvironmentStringsW GetEnvironmentVariableA GetEnvironmentVariableW
+GetStartupInfoA GetStartupInfoW GetStdHandle SetStdHandle GetConsoleMode SetConsoleMode
+WriteConsoleA WriteConsoleW GetConsoleCP GetConsoleOutputCP SetConsoleCP SetConsoleOutputCP
+TlsAlloc TlsFree TlsGetValue TlsSetValue FlsAlloc FlsFree FlsGetValue FlsSetValue
+CreateThread ExitThread SuspendThread ResumeThread SwitchToThread
+SetUnhandledExceptionFilter RaiseException AddVectoredExceptionHandler RemoveVectoredExceptionHandler
+AddVectoredContinueHandler RemoveVectoredContinueHandler
+WaitForSingleObject WaitForSingleObjectEx WaitForMultipleObjects
+CreateEventA CreateEventW SetEvent ResetEvent
+GetSystemInfo GetNativeSystemInfo IsProcessorFeaturePresent
+GetACP GetOEMCP GetCPInfo IsValidCodePage GetStringTypeW
+MultiByteToWideChar WideCharToMultiByte LCMapStringA LCMapStringW LCMapStringEx
+GetThreadLocale SetThreadLocale GetLocaleInfoA GetLocaleInfoW
+GetTickCount GetTickCount64 GetSystemTimeAsFileTime GetSystemTimePreciseAsFileTime
+GetSystemTime GetLocalTime QueryPerformanceCounter QueryPerformanceFrequency Sleep SleepEx
+""".split())
+
+
+def is_service_export(module, name):
+    if module == "ntdll":
+        # Nt/Zw aliases may share an RVA; they must retain the same resource owner.
+        return name in _NT_SERVICES or name.startswith("Zw") and "Nt" + name[2:] in _NT_SERVICES
+    return module in ("kernelbase", "kernel32") and name in _WIN32_SERVICES

@@ -1,0 +1,21 @@
+// Detect It Easy: detection rule file
+
+// Author: DosX
+// GitHub: https://github.com/DosX-dev
+// Website: https://dosx.su
+// Telegram: @DosX_dev
+// ---
+// First version of detect made by KDSS-Research
+
+// https://alienyze.com/
+meta("protector", "Alienyze");
+
+function detect() {
+    bDetected = PE.compareEP("55 8b ec") && !PE.getNumberOfImports() && PE.getNumberOfSections() > 4 && PE.getSectionFileOffset(0) == 0x00;
+
+    if (bDetected && !PE.isSectionNamePresent(".alien")) {
+        sOptions = "modified";
+    }
+
+    return result();
+}

@@ -1,0 +1,36 @@
+// Detect It Easy: detection rule file
+
+// 静态链接的 mbedTLS（含 PolarSSL 之后的 2.x / 3.x）。静态链接只带入用到的目标文件，所以依次看三类串：
+//   version.c 的 "mbed TLS 2.28.9" / "Mbed TLS 3.6.2"（调用了版本函数才有，可取版本号）；
+//   ssl_ciphersuites.c 的连字符完整套件名前缀 "TLS-ECDHE-ECDSA-WITH-" / "TLS-ECDHE-RSA-WITH-" / "TLS-RSA-WITH-" 与
+//   TLS 1.3 的 "TLS1-3-AES-"（mbedTLS 独有写法，OpenSSL、IANA 与 wolfSSL 名都不是这样）。
+// oid.c 的 "id-at-commonName" 是 X.520 标准属性名，其它 ASN.1 实现也有，不作依据。只用了对称算法或只解析证书、不涉及 TLS 的认不出。
+// 只扫 .rdata 前 16 MB。
+
+meta("library", "mbedTLS");
+
+function detect() {
+    var section = PE.section[".rdata"];
+    if (!section) {
+        return result();
+    }
+    var size = Math.min(section.FileSize, 0x1000000);
+    var offset = PE.findString(section.FileOffset, size, "bed TLS ");
+    if (offset != -1) {
+        var match = /^[Mm]bed TLS (\d+\.\d+\.\d+)/.exec(PE.getString(offset - 1, 32));
+        if (match) {
+            sVersion = match[1];
+            bDetected = true;
+        }
+    }
+    var markers = ["TLS-ECDHE-ECDSA-WITH-", "TLS-ECDHE-RSA-WITH-", "TLS-RSA-WITH-", "TLS1-3-AES-"];
+    for (var i = 0; i < markers.length && !bDetected; i++) {
+        if (PE.findString(section.FileOffset, size, markers[i]) != -1) {
+            bDetected = true;
+        }
+    }
+    if (bDetected) {
+        sOptions = "static";
+    }
+    return result();
+}

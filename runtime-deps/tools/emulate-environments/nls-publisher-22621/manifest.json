@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "source": {
+    "url": "https://sogen.dev/root.zip",
+    "archive_sha256": "3096f6d782a7ba9822855365ebdc444e0c4d0c45be1437b803e5ef98979b3df5",
+    "publisher_manifest_sha256": "c787362fb1727f73276f03e227ea294d9c3e861b5e088f66ecf2f85704a65442",
+    "publisher_version": "f4f230261cd57f28491745d0f7877f8e1e462418",
+    "SYSTEM_sha256": "db6240d9a436ae5ff6de1011a3015adbc7c794882dc0f6dbbeb96e421a35290a",
+    "NTUSER_sha256": "e8ee0d20c737cfe46c4cccb75199be531a0dc87012d698c58abbceafb8d1aac1"
+  },
+  "nls": {
+    "ansi": 1252,
+    "oem": 437
+  },
+  "compatibility": "Additive NLS input from publisher root; existing 22621 core/19041 provider DLL bytes remain selected. This is not a complete same-installation snapshot.",
+  "files": {
+    "c_1252.nls": {
+      "file": "c_1252.nls",
+      "size": 66082,
+      "sha256": "9df288d7098c73a9fa5fd19c46ca81266b7c841420ea36617cd9587196703e54"
+    },
+    "c_437.nls": {
+      "file": "c_437.nls",
+      "size": 66594,
+      "sha256": "ab619a4fcd4b20ee15b319afdda0a8af0c30881ec2c2d996d88ade01c1e87724"
+    },
+    "l_intl.nls": {
+      "file": "l_intl.nls",
+      "size": 9926,
+      "sha256": "f8e9574c1c2ee28c669e903f5faf86ac24476f692076340b23881b4d0c82112b"
+    },
+    "locale.nls": {
+      "file": "locale.nls",
+      "size": 862800,
+      "sha256": "d121ff3dbef9980bea5ad564a9de2cf1fa1bbd04d473b5079a384ddf8f16e3b0"
+    },
+    "registry": {
+      "file": "registry.json",
+      "size": 17807,
+      "sha256": "3e03ffae7839c3862733a218d888f0e8f4a7c499406387060af712ea04e41d71"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+// 27.12.2023 @DosX_dev [paid messages] add strings
+// 29.06.2025 @DosX_dev [paid messages] rule logic optimized
+
+// TODO: Rewrite this script
+
+meta("compiler", "DMD");
+
+function detect() {
+    if (PE.isNet()) return; // Doesn't support .NET
+
+    if (PE.isSectionNamePresent(".minfo") && PE.isSectionNamePresent("._deh")) {
+        bDetected = true;
+    }
+
+    var rdataSection = PE.section[".rdata"],
+        rdataSectionOffset = -1,
+        rdataSectionSize = -1;
+
+    if (rdataSection) {
+        rdataSectionOffset = rdataSection.FileOffset;
+        rdataSectionSize = rdataSection.FileSize;
+    }
+
+    if (!bDetected) {
+        if (rdataSection && PE.isDeepScan()) {
+            if (PE.findSignature(rdataSectionOffset, rdataSectionSize, "'core.sys.windows.dll'") != -1 &&
+                PE.findSignature(rdataSectionOffset, rdataSectionSize, "'string.d'") != -1) {
+                bDetected = true;
+            }
+        }
+    }
+
+    sLang = "D";
+
+    return result();
+}

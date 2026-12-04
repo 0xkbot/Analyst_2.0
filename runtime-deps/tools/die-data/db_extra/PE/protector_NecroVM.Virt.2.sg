@@ -1,0 +1,44 @@
+// Detect It Easy: detection rule file
+// NecroVM by DosX
+
+function detect() {
+    if (PE.isNet()) {
+        if (PE.getString(0x2e, 13) == "It's NecroVM!" &&
+            PE.isNetObjectPresent("VmLoad") && PE.isNetObjectPresent("mscorlib")) {
+
+            var nOffset = PE.findString(0x1f0, 16, "v"),
+                version = "";
+
+            if (nOffset != -1) {
+                version = PE.getString(nOffset + 1, 0x1ff - nOffset);
+            }
+            _setResult("packer", "NecroVM Compressor", version, "LZMAT");
+            return ""; // There is no point in analyzing anything further
+        }
+
+        const references = ["System.Reflection", "System.Security.Cryptography", "System.Runtime.InteropServices"];
+        for (var i = 0; i < references.length; i++)
+            if (!PE.isNetObjectPresent(references[i]))
+                return "";
+
+        const vmCore = "NecroVM.Runtime"; // Virtual machine namespace
+
+        if (PE.isNetObjectPresent(vmCore) && // check for core
+            PE.isNetObjectPresent("info") && PE.isNetObjectPresent("flags") &&
+            PE.isNetObjectPresent("nativeEntry") && PE.isNetObjectPresent("nativeSizeOfCode")) {
+
+            if (PE.isNetUStringPresent("__")) // code isolation
+                _setResult("protection", "NecroVM Code Container", "", "");
+
+            var options = "Virtualization"
+
+            if (PE.isNetObjectPresent("m_1")) {
+                options += " + Obfuscation"
+            }
+
+            _setResult("protector", "NecroVM", "2.X", options);
+        }
+    }
+
+    return result();
+}

@@ -1,0 +1,42 @@
+// Detect It Easy: detection rule file
+
+// 静态链接的 MFC。主库 _Microsoft.6.sg 只凭导入的 mfcNN*.dll 报 MFC，静态链接要深度扫描整个 .data 才会找，
+// 我们不开深度扫描。这里依据 MFC 注册窗口类时用的编译期常量名："AfxWnd140su"（14.0、static、Unicode）、
+// "AfxWnd42s"（4.2、static）；动态链接时这些名字在 MFC 的 DLL 里，不在宿主。Unicode 版是宽字符串，两种都找。
+// 只扫 .rdata 前 16 MB。
+
+meta("library", "MFC");
+
+function detect() {
+    if (PE.isLibraryPresentExp(/^MFC\d+/i)) {
+        return result();
+    }
+    var section = PE.section[".rdata"];
+    if (!section) {
+        return result();
+    }
+    var size = Math.min(section.FileSize, 0x1000000);
+    var text = "";
+    var offset = PE.findString(section.FileOffset, size, "AfxWnd");
+    if (offset != -1) {
+        text = PE.getString(offset, 32);
+    } else {
+        offset = PE.findSignature(section.FileOffset, size, "41006600780057006E006400");
+        if (offset != -1) {
+            text = PE.read_unicodeString(offset, 32);
+        }
+    }
+    var match = /^AfxWnd(\d+)(s?)(u?)(d?)/.exec(text);
+    if (match && match[2]) {
+        sVersion = (match[1] / 10).toFixed(1);
+        sOptions = "static";
+        if (match[3]) {
+            sOptions = sOptions.append("Unicode");
+        }
+        if (match[4]) {
+            sOptions = sOptions.append("debug");
+        }
+        bDetected = true;
+    }
+    return result();
+}

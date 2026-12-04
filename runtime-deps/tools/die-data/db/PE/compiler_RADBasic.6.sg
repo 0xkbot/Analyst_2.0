@@ -1,0 +1,19 @@
+// Detect It Easy: detection rule file
+
+// Author: DosX
+// GitHub: https://github.com/DosX-dev
+// Website: https://dosx.su
+// Telegram: @DosX_dev
+
+// https://www.radbasic.dev/
+meta("compiler", "RAD Basic");
+
+function detect() {
+    if (!bDetected && PE.isResourceNamePresent("RADBASICAPPICON")) {
+        bDetected = true;
+    }
+
+    sLang = "VB";
+
+    return result();
+}

@@ -1,0 +1,27 @@
+// Detect It Easy: detection rule file
+
+// Author: DosX
+// GitHub: https://github.com/DosX-dev
+// Website: https://dosx.su
+// Telegram: @DosX_dev
+
+meta("packer", "PyInstaller"); // python = 💩
+
+function detect() {
+
+    // they insert pkgs into the section named "pydata"
+    const pydata = ELF.getSectionNumber("pydata")
+
+    // the archive cookie with the magic number ends the section
+    const nTail = pydata != -1 ? Math.min(0x100, ELF.getSectionFileSize(pydata)) : 0
+    if (pydata != -1 && ELF.findSignature(
+            ELF.getSectionFileOffset(pydata) + ELF.getSectionFileSize(pydata) - nTail,
+            nTail,
+            "4d45490c0b0a0b0e"
+        ) != -1)
+        bDetected = true;
+
+    sLang = "Python";
+
+    return result();
+}

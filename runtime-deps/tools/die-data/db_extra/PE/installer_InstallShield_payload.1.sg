@@ -1,0 +1,69 @@
+// Detect It Easy: detection rule file
+
+// InstallShield setup.exe that carries its payload in the overlay. The launcher stores the files right after the
+// last section (sometimes behind an NB10 CodeView record) in one of four member tables: an "InstallShield\0" or
+// "ISSetupStream\0" header, or a plain table whose entries are four NUL-terminated strings (name, target,
+// dotted version, decimal length) in ANSI or, after a 32-bit file count, in UTF-16LE. Only these structures are
+// evidence of a payload; the main database also reports launchers and helper DLLs by version info or manifest,
+// so this rule tags its hit with the "payload" option and only that tag selects the installer family.
+
+meta("installer", "InstallShield");
+
+const MAX_FIELD_UNITS = 0x200;
+
+// The four fields of a plain entry; returns the offset after them, or -1 when the bytes are not such an entry.
+function readPlainEntry(nOffset, nUnit) {
+    for (var nField = 0; nField < 4; nField++) {
+        var sField = "";
+        for (var i = 0; ; i++) {
+            if (i == MAX_FIELD_UNITS || nOffset + nUnit > PE.getSize()) {
+                return -1;
+            }
+            var nChar = nUnit == 1 ? PE.readByte(nOffset) : PE.readWord(nOffset);
+            nOffset += nUnit;
+            if (nChar == 0) {
+                break;
+            }
+            if (nChar < 0x20 || nChar == 0x7F) {
+                return -1;
+            }
+            sField += nChar < 0x80 ? String.fromCharCode(nChar) : "?";
+        }
+        if ((nField < 2 && sField == "") || (nField == 2 && !/^\d+(\.\d+)*$/.test(sField)) || (nField == 3 && !/^\d+$/.test(sField))) {
+            return -1;
+        }
+    }
+    return nOffset;
+}
+
+function detect() {
+    if (!PE.isOverlayPresent()) {
+        return result();
+    }
+    var nOffset = PE.getOverlayOffset();
+    if (PE.compare("'NB10'", nOffset)) {
+        var nPath = nOffset + 16;
+        var nEnd = nPath;
+        while (nEnd - nPath < MAX_FIELD_UNITS && nEnd < PE.getSize() && PE.readByte(nEnd) != 0) {
+            nEnd++;
+        }
+        while (nEnd - nPath < 2 * MAX_FIELD_UNITS && nEnd < PE.getSize() && PE.readByte(nEnd) == 0) {
+            nEnd++;
+        }
+        nOffset = nEnd;
+    }
+    if (PE.compare("'InstallShield'00", nOffset) || PE.compare("'ISSetupStream'00", nOffset)) {
+        bDetected = true;
+    } else if (readPlainEntry(nOffset, 1) != -1) {
+        bDetected = true;
+    } else {
+        var nCount = PE.readDword(nOffset);
+        if (nCount > 0 && nCount <= 0xFFFF && readPlainEntry(nOffset + 4, 2) != -1) {
+            bDetected = true;
+        }
+    }
+    if (bDetected) {
+        sOptions = "payload";
+    }
+    return result();
+}

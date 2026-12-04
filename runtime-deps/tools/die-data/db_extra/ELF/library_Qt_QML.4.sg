@@ -1,0 +1,17 @@
+// Detect It Easy: detection rule file
+
+// Qt QML engine as a DT_NEEDED dependency; see PE/library_Qt_QML.4.sg for why QtCore alone is not enough.
+
+meta("library", "Qt QML");
+
+function detect() {
+    if (ELF.isLibraryPresent("libQt5Qml.so.5")) {
+        sVersion = "5.X";
+        bDetected = true;
+    } else if (ELF.isLibraryPresent("libQt6Qml.so.6")) {
+        sVersion = "6.X";
+        bDetected = true;
+    }
+
+    return result();
+}

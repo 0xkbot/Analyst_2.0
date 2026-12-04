@@ -1,0 +1,41 @@
+// Detect It Easy: detection rule file
+// Author: hbasrc <rob.cheung+git@gmail.com>
+
+meta("library", "Perl5 xs");
+
+function detect() {
+    if (!PE.isDll()) return;
+
+    var sLib = PE.isLibraryPresentExp(/perl(5)_?(\d\d*)/i);
+    if (sLib) {
+        sVersion = sLib[1] + "." + sLib[2];
+        bDetected = true;
+    }
+
+    if (PE.isExportFunctionPresentExp("Perl_sv_bless|perl_parse")) {
+        bDetected = true;
+        sVersion = getPerlVersion();
+
+        _setLang("Perl");
+
+        return _setResult("library", "Perl Runtime", sVersion, String());
+    }
+
+    sLang = "Perl";
+
+    return result();
+}
+
+function getPerlVersion() {
+    // IMAGE_EXPORT_DIRECTORY.Name: perl5XX.dll / perl5_XX.dll
+    var nExpDirRVA = PE.read_uint32(PE.read_int32(0x3C) + 24 + (PE.is64() ? 0x70 : 0x60)),
+        sPLVersion = String();
+
+    if (nExpDirRVA) {
+        var sRes = PE.getString(PE.RVAToOffset(PE.read_uint32(PE.RVAToOffset(nExpDirRVA) + 12)), 32).match(/erl(5)_?(\d\d*)\.dll/);
+
+        if (sRes) sPLVersion = sRes[1] + "." + sRes[2];
+    }
+
+    return sPLVersion;
+}

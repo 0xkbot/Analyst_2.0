@@ -1,0 +1,28 @@
+// Detect It Easy: detection rule file
+
+// 静态链接或只用头文件的 Boost。主库 library_Boost 只看 libboost*.dll 导入。以下组件自带文字任一即报：
+//   boost::function 的 "call to empty boost::function"；lexical_cast 的 "bad lexical cast: source type value"；
+//   program_options 的 "%canonical_option%"；filesystem 报错时带的 "boost::filesystem::" 函数名。
+// 二进制里没有版本文本，不报版本。只扫 .rdata 前 16 MB。
+
+meta("library", "Boost");
+
+function detect() {
+    if (PE.isLibraryPresentExp(/libboost/i)) {
+        return result();
+    }
+    var section = PE.section[".rdata"];
+    if (!section) {
+        return result();
+    }
+    var size = Math.min(section.FileSize, 0x1000000);
+    var markers = ["call to empty boost::function", "bad lexical cast: source type value", "%canonical_option%",
+                   "boost::filesystem::"];
+    for (var i = 0; i < markers.length && !bDetected; i++) {
+        if (PE.findString(section.FileOffset, size, markers[i]) != -1) {
+            bDetected = true;
+            sOptions = "static";
+        }
+    }
+    return result();
+}

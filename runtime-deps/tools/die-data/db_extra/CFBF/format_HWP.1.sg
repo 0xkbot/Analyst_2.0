@@ -1,0 +1,70 @@
+// Detect It Easy: detection rule file
+
+// Hancom HWP 5.x document: a CFBF whose directory holds a "FileHeader" stream (UTF-16LE entry name)
+// and whose FileHeader stream starts with the signature "HWP Document File".
+// The directory chain and the stream are located through the CFBF header: sector shift (0x1E),
+// first directory sector (0x30), mini stream cutoff (0x38) and the header DIFAT (0x4C, 109 FAT
+// sectors). A stream below the cutoff lives in the mini stream, whose chain starts at the root
+// entry's start sector; mini sectors are 64 bytes. Chain walks stop at 4096 sectors.
+
+meta("format", "HWP");
+
+function detect() {
+    var nSectorSize = 1 << CFBF.readWord(0x1E);
+
+    function sectorOffset(nSector) {
+        return (nSector + 1) * nSectorSize;
+    }
+
+    function nextSector(nSector) {
+        var nPerFatSector = nSectorSize / 4,
+            nFatIndex = Math.floor(nSector / nPerFatSector);
+
+        if (nFatIndex >= 109) {
+            return 0xFFFFFFFE;
+        }
+
+        return CFBF.readDword(sectorOffset(CFBF.readDword(0x4C + nFatIndex * 4)) + (nSector % nPerFatSector) * 4);
+    }
+
+    function walk(nSector, nSteps) {
+        for (; nSteps > 0 && nSector < 0xFFFFFFFA; nSteps--) {
+            nSector = nextSector(nSector);
+        }
+
+        return nSector;
+    }
+
+    var nDirSector = CFBF.readDword(0x30),
+        nRootStart = CFBF.readDword(sectorOffset(nDirSector) + 0x74);
+
+    for (var nSectors = 0; nSectors < 4096 && nDirSector < 0xFFFFFFFA; nSectors++) {
+        for (var nEntry = sectorOffset(nDirSector); nEntry < sectorOffset(nDirSector) + nSectorSize; nEntry += 128) {
+            if (CFBF.readWord(nEntry + 0x40) == 22 && CFBF.compare("460069006C006500480065006100640065007200", nEntry)) {
+                var nStart = CFBF.readDword(nEntry + 0x74),
+                    nOffset = -1;
+
+                if (CFBF.readDword(nEntry + 0x78) >= CFBF.readDword(0x38)) {
+                    nOffset = sectorOffset(nStart);
+                } else if (nStart * 64 / nSectorSize < 4096) {
+                    var nSector = walk(nRootStart, Math.floor(nStart * 64 / nSectorSize));
+
+                    if (nSector < 0xFFFFFFFA) {
+                        nOffset = sectorOffset(nSector) + (nStart * 64) % nSectorSize;
+                    }
+                }
+
+                if (nOffset != -1 && CFBF.compare("'HWP Document File'", nOffset)) {
+                    sVersion = "5.x";
+                    bDetected = true;
+                }
+
+                return result();
+            }
+        }
+
+        nDirSector = walk(nDirSector, 1);
+    }
+
+    return result();
+}

@@ -1,0 +1,20 @@
+// Detect It Easy: detection rule file
+
+// Qt QML engine. The main database's Qt rule only looks for QtCore, which every Qt program imports;
+// a Qt Quick program also imports the QML engine module, which executes the QML/JS compiled into the
+// image as Qt resources. Only the import table is read.
+
+meta("library", "Qt QML");
+
+function detect() {
+    var aQml = PE.isLibraryPresentExp(/^Qt([56])Qml(d?)\.dll$/i);
+    if (aQml) {
+        sVersion = aQml[1] + ".X";
+        if (aQml[2]) {
+            sOptions = "debug";
+        }
+        bDetected = true;
+    }
+
+    return result();
+}

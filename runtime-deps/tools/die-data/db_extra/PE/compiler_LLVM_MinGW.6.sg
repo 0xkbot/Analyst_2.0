@@ -1,0 +1,22 @@
+// Detect It Easy: detection rule file
+
+// llvm-mingw（clang + lld + mingw-w64 运行库）映像。lld 写出的是最小 DOS 头：e_cblp 0x78、e_cp 1、e_cparhdr 4、e_lfarlc 0x40、
+// e_lfanew 0x78，其余字段为零；MSVC link 与 GNU ld 都是 'MZ'9000 0300 起头的传统头，不会相同。
+// 运行库由导入表判定：mingw-w64 导入 msvcrt.dll 或 UCRT（api-ms-win-crt-* / ucrtbase.dll），从不导入 vcruntime；
+// clang-cl 或 Rust 用 lld-link 链接 MSVC 运行库时导入 vcruntime 或不导入运行库 DLL，不在此列。
+
+meta("compiler", "LLVM MinGW");
+
+function detect() {
+    if (!PE.compare("'MZ'7800010000000400000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000078000000")) {
+        return result();
+    }
+    if (PE.isLibraryPresentExp(/^vcruntime/i)) {
+        return result();
+    }
+    if (PE.isLibraryPresent("msvcrt.dll") || PE.isLibraryPresentExp(/^(api-ms-win-crt-|ucrtbase)/i)) {
+        sLang = "C/C++";
+        bDetected = true;
+    }
+    return result();
+}

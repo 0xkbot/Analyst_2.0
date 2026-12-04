@@ -1,0 +1,23 @@
+// Detect It Easy: detection rule file
+
+// Author: DosX
+// GitHub: https://github.com/DosX-dev
+// Website: https://dosx.su
+// Telegram: @DosX_dev
+
+meta("protector", "DNGuard");
+
+function detect() {
+    if (PE.isNet() && PE.isNetGlobalCctorPresent()) {
+        if (_getNumberOfResults("protector") <= 1) {
+            if (PE.isNetObjectPresent("ZYXDNGuarder") || PE.isNetObjectPresent("HVMRuntm.dll")) {
+                bDetected = true;
+            }
+        }
+    } else if (!PE.is64() && PE.isImportPositionHashPresent(0, 0x99f8b58e)) {
+        sVersion = "4.9+";
+        bDetected = true;
+    }
+
+    return result();
+}

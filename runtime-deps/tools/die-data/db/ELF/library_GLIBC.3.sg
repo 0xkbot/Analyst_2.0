@@ -1,0 +1,70 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+
+meta("library", "GLIBC");
+
+function getMaxVersion(sValue1, sValue2) {
+    var aString1 = sValue1.toString().split('.');
+    var aString2 = sValue2.toString().split('.');
+
+    for (var i = 0; i < 3; i++) {
+        if (aString1[i] > aString2[i]) {
+            return sValue1;
+        } else if (aString1[i] < aString2[i]) {
+            return sValue2;
+        }
+    }
+
+    return sValue2;
+}
+
+function detect() {
+    if (ELF.isSectionNamePresent(".dynstr")) {
+        var nStrings = ELF.getSectionFileOffset(ELF.getSectionNumber(".dynstr"));
+        var bBE = ELF.readByte(5) == 2;
+        var aNames = [];
+
+        // Elf_Verneed -> Elf_Vernaux names
+        var nSection = ELF.getSectionNumber(".gnu.version_r");
+        if (nSection != -1) {
+            var nEnd = ELF.getSectionFileOffset(nSection) + ELF.getSectionFileSize(nSection);
+            for (var nEntry = ELF.getSectionFileOffset(nSection), nNext = 1; nNext && nEntry + 16 <= nEnd; nEntry += nNext) {
+                var nAux = nEntry + ELF.read_uint32(nEntry + 8, bBE);
+                for (var i = ELF.read_uint16(nEntry + 2, bBE); i > 0 && nAux + 16 <= nEnd; i--) {
+                    aNames.push(ELF.read_uint32(nAux + 8, bBE));
+                    nAux += ELF.read_uint32(nAux + 12, bBE);
+                }
+                nNext = ELF.read_uint32(nEntry + 12, bBE);
+            }
+        }
+
+        // Elf_Verdef -> Elf_Verdaux names
+        nSection = ELF.getSectionNumber(".gnu.version_d");
+        if (nSection != -1) {
+            var nEnd = ELF.getSectionFileOffset(nSection) + ELF.getSectionFileSize(nSection);
+            for (var nEntry = ELF.getSectionFileOffset(nSection), nNext = 1; nNext && nEntry + 20 <= nEnd; nEntry += nNext) {
+                var nAux = nEntry + ELF.read_uint32(nEntry + 12, bBE);
+                for (var i = ELF.read_uint16(nEntry + 6, bBE); i > 0 && nAux + 8 <= nEnd; i--) {
+                    aNames.push(ELF.read_uint32(nAux, bBE));
+                    nAux += ELF.read_uint32(nAux + 4, bBE);
+                }
+                nNext = ELF.read_uint32(nEntry + 16, bBE);
+            }
+        }
+
+        // fold in .dynstr order
+        aNames.sort(function (a, b) { return a - b; });
+        for (var i = 0; i < aNames.length; i++) {
+            var sString = ELF.getString(nStrings + aNames[i]);
+            if (aNames[i] !== aNames[i - 1] && sString.indexOf("GLIBC_") == 0) {
+                bDetected = true;
+                sVersion = getMaxVersion(sVersion, sString.substr(6));
+            }
+        }
+
+        sOptions = ELF.getGeneralOptions();
+
+    }
+
+    return result();
+}

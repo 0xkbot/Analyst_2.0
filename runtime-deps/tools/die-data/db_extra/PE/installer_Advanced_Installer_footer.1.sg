@@ -1,0 +1,26 @@
+// Detect It Easy: detection rule file
+
+// Advanced Installer EXE bootstrapper. The payload file table ends with a footer whose last 10 bytes are
+// "ADVINSTSFX"; the footer sits right before the Authenticode certificate table (the end of file when
+// unsigned), separated from it only by NUL padding (0-9 bytes in real installers). The main database rule
+// matches entry-point bytes of a few builds and misses, among others, every build whose members are 7z.
+
+meta("installer", "Advanced Installer");
+
+function detect() {
+    var nPe = PE.readDword(0x3C);
+    var nDirectories = nPe + 24 + (PE.readWord(nPe + 24) == 0x10B ? 96 : 112);
+    var nEnd = PE.readDword(nDirectories + 32);
+    if (nEnd == 0 || nEnd > PE.getSize()) {
+        nEnd = PE.getSize();
+    }
+    var nMagic = nEnd - 10;
+    while (nMagic >= 0 && nEnd - nMagic - 10 < 64 && PE.readByte(nMagic + 9) == 0) {
+        nMagic--;
+    }
+    if (nMagic >= 0 && PE.compare("'ADVINSTSFX'", nMagic)) {
+        bDetected = true;
+    }
+
+    return result();
+}

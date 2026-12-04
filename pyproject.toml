@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "analyst"
+version = "2.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "openai",
+    "httpx2",          # LLM 流式读取期间的传输异常
+    "starlette",        # L5 web：Request / JSONResponse / StreamingResponse / UploadFile / 异常中间件 / StaticFiles
+    "uvicorn",          # L5 web：ASGI 服务器，--serve 的宿主
+    "python-multipart", # L5 web：Starlette 解析上传 multipart 的必需件（POST /api/analyses）
+    "pydantic",     # 工具入参的 schema 反射与严格校验（@tool）
+    "jsonschema",   # one-shot JSON 输出按调用方 schema 校验一次（LlmClient.complete_json）
+    "json-repair",
+    "pefile",
+    "lief",
+    "dnfile",
+    "dncil",
+    "olefile",
+    "oletools",
+    "pikepdf",
+    "pypdfium2",      # PDF 文本层：文档正文抽取（PDFium）
+    "asn1crypto",     # 格式解析：JAR / APK PKCS#7 SignerInfo 与证书绑定
+    "cxxfilt",        # 格式解析：Itanium C++ 修饰名解码（经 ctypes 调本机 libstdc++）
+    "rust_demangler", # 格式解析：Rust legacy / v0 修饰名解码
+    "rarfile",        # 格式解析：RAR4 Unicode 文件名结构解码
+    "jpeglib==1.0.2", # 格式解析：JPEG 量化 DCT 系数读取；版本固定，底层 read_jpeg_dct 签名随版本变
+    "numpy",          # 格式解析：图片像素/系数位运算
+    "capstone",
+    "unicorn>=2.1.4", # 块计数与 RDTSC/RDTSCP 钩子使用 C API；不在 engine 主进程里 import
+    "lznt1",          # src/third-party/emulate/ 的 LZNT1 解压依赖
+    "pycryptodome",   # 脚本运行时：Crypto.Cipher 常用分组 / 流密码与 Padding
+    "malduck",        # 脚本运行时：恶意样本常见密码变体与 aplib / lznt1 解包
+    "python-calamine", # 按工作表与坐标读 xls / xlsx / xlsm / xlsb / ods 单元格值：脚本运行时与文档正文抽取
+    "wordfreq",
+    "regex",         # string_semantics：保留 Unicode 字母与组合标记的原文片段
+    "wordninja",
+    "tldextract",
+    "pyelftools",     # 格式解析：ELF 节、段、动态符号与 DWARF 编译单元
+    "pillow",         # 格式解析：PNG 像素解码（隐写 LSB 检测）
+    "py7zr",          # 格式解析：7z 目录采集
+    "backports.zstd", # 格式解析：Qt 6 rcc 默认的 zstd 资源记录（Python 3.12 标准库没有 zstd）
+]
+
+# `src/` 下是主项目包；`src/third-party/` 下全是内部维护的定制依赖 Python 库。可 import 的库
+#（emulate、offline_scylla、string_semantics、各解包器）由 find 按目录登记。
+# namespaces 关掉，否则 `third-party` 这个目录名本身会被当成一个包。
+[tool.setuptools.packages.find]
+where = ["src", "src/third-party", "src/third-party/decompilers", "src/third-party/unpackers"]
+exclude = ["third-party*", "docs*"]
+namespaces = false

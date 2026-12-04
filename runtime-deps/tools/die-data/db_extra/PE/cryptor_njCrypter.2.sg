@@ -1,0 +1,29 @@
+// Detect It Easy: detection rule file
+// Author: KDSS-Research & ILK
+// i like coffee
+
+meta("cryptor", "njCrypter");
+
+function detect() {
+    if (PE.isNet()) {
+        // All names are #Strings heap entries of the stub.
+        var references = [
+            "System.IO",
+            "System.Security.Cryptography",
+            "System.Text",
+            "System.Reflection",
+            "Stub",
+            "cMain",
+            "Decrypt",
+            "bSalt"
+        ];
+        for (var i = 0; i < references.length; i++) {
+            if (!PE.isNetObjectPresent(references[i])) {
+                return null; // end
+            }
+        }
+        bDetected = true;
+    }
+
+    return result();
+}

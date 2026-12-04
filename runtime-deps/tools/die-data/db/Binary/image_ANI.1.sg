@@ -1,0 +1,34 @@
+// Detect It Easy: detection rule file
+// Author: Jason Hood <jadoxa@yahoo.com.au>
+
+meta("image", "Windows Animated Cursor");
+
+function detect() {
+    if (Binary.getSize() >= 48) {
+        if (Binary.compare("'RIFF'........'ACON'")) {
+            var nOffset = -1, nHeader = -1, nChunkSize;
+            for (var nChunk = 12; nChunk + 8 <= Binary.getSize(); nChunk += 8 + nChunkSize + (nChunkSize & 1)) {
+                nChunkSize = Binary.readDword(nChunk + 4);
+                if (nOffset == -1 && Binary.compare("'LIST'........'framicon'", nChunk)) {
+                    nOffset = nChunk + 8;
+                } else if (nHeader == -1 && Binary.compare("'anih'24000000", nChunk)) {
+                    nHeader = nChunk;
+                }
+            }
+            if (nOffset != -1) {
+                sOptions = Binary.readByte(nOffset + 18) + "x" + Binary.readByte(nOffset + 19);
+                // Read the BPP from the first icon, as the header is unreliable.
+                nOffset += 12 + Binary.readDword(nOffset + 30);
+                sOptions = sOptions.append(Binary.readWord(nOffset + 14) + "bpp");
+            }
+            nOffset = nHeader;
+            if (nOffset != -1) {
+                var nCount = Binary.readDword(nOffset + 12);
+                sOptions = sOptions.append(nCount + (nCount == 1 ? " icon" : " icons"));
+            }
+            bDetected = true;
+        }
+    }
+
+    return result();
+}

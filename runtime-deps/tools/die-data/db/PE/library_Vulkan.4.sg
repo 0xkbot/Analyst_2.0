@@ -1,0 +1,19 @@
+// Detect It Easy: detection rule file
+
+// Author: DosX
+// GitHub: https://github.com/DosX-dev
+// Website: https://dosx.su
+// Telegram: @DosX_dev
+
+// https://www.vulkan.org/
+meta("library", "Vulkan");
+
+function detect() {
+    if (PE.isLibraryPresentExp(/[V|v]ulkan/i)) {
+        bDetected = true;
+    } else if (PE.isExportFunctionPresentExp(/VULKAN/)) {
+        bDetected = true;
+    }
+
+    return result();
+}

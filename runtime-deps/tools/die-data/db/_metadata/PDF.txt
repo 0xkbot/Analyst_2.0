@@ -1,0 +1,6 @@
+_PDF.0.sg#format
+converter_markdown-pdf.3.sg#converter
+converter_mdpdf.3.sg#converter
+format_HeaderComment.2.sg#format
+format_PersonalData.5.sg#format
+format_Tools.2.sg#format
