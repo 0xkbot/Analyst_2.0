@@ -55,9 +55,9 @@ python3.12 -m venv "$PROJECT_ROOT/.venv"
 "$PROJECT_PYTHON" -m pip install --quiet "$PROJECT_ROOT"/runtime-deps/tools/ida/idalib/python/idapro-*.whl
 
 # ── user 单元：围栏各项的取舍见 OPS.md「systemd user 单元」 ──
-cat > "$HOME/.config/systemd/user/analyst-2.service" <<UNIT
+cat > "$HOME/.config/systemd/user/jinni.service" <<UNIT
 [Unit]
-Description=Analyst 2.0 web service
+Description=jinni web service
 Wants=network-online.target
 After=network-online.target
 
@@ -110,5 +110,5 @@ cat <<NEXT
   1. 让服务账号的 user 单元在未登录时也运行（需要 root 一次）：
      sudo loginctl enable-linger $USER
   2. 启动并开机自启：
-     systemctl --user enable --now analyst-2.service
+     systemctl --user enable --now jinni.service
 NEXT

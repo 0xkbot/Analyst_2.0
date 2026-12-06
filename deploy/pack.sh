@@ -12,7 +12,7 @@ OUTPUT="${1:?用法: pack.sh <输出 tar 路径>}"
 npm --prefix "$SOURCE_ROOT/src/analyst/frontend" ci
 npm --prefix "$SOURCE_ROOT/src/analyst/frontend" run build
 
-stage_dir="$(mktemp -d "${TMPDIR:-/tmp}/analyst-pack.XXXXXX")"
+stage_dir="$(mktemp -d "${TMPDIR:-/tmp}/jinni-pack.XXXXXX")"
 trap 'rm -rf -- "$stage_dir"' EXIT
 mkdir -p "$stage_dir/idapro"
 cp "$HOME/.idapro/ida.reg" "$stage_dir/idapro/ida.reg"
@@ -23,7 +23,7 @@ cp "$SOURCE_ROOT/deploy/install.sh" "$stage_dir/install.sh"
 tar -cf "$OUTPUT" \
   --transform='s,^\./,project/,S' \
   --anchored \
-  --exclude=./.git --exclude=./.venv --exclude=./build --exclude=./analyst.egg-info \
+  --exclude=./.git --exclude=./.venv --exclude=./build --exclude='*.egg-info' \
   --exclude=./.mypy_cache --exclude=./.ruff_cache --exclude=./.runtime --exclude=./data --exclude=./ida-home \
   --exclude=./third-party \
   --exclude=./src/analyst/frontend/node_modules \

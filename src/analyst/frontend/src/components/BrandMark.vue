@@ -4,10 +4,10 @@ defineProps({ compact: Boolean });
 </script>
 
 <template>
-  <RouterLink class="product-mark" to="/" aria-label="Analyst 首页">
+  <RouterLink class="product-mark" to="/" aria-label="jinni 首页">
     <span class="product-symbol"
       ><PhShieldCheck :size="17" weight="regular"
     /></span>
-    <strong v-if="!compact">Analyst</strong>
+    <strong v-if="!compact">jinni</strong>
   </RouterLink>
 </template>

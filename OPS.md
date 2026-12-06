@@ -1,6 +1,6 @@
-# Analyst 2.0 部署指南
+# jinni 部署指南
 
-本文说明如何在 Ubuntu 24.04 x86_64 上安装、启动和维护 Analyst 2.0。功能介绍与界面预览见 [README](readme.md)。
+本文说明如何在 Ubuntu 24.04 x86_64 上安装、启动和维护 jinni。功能介绍与界面预览见 [README](readme.md)。
 
 ## 选择安装方式
 
@@ -47,8 +47,8 @@ sudo apt-get install --yes python3.12 python3.12-venv libqt5script5 libqt5core5t
   libicu74 libdouble-conversion3 libpcre2-16-0 libglib2.0-0t64 libssl3t64 \
   libcurl4t64 libstdc++6 bubblewrap apparmor
 
-git clone https://github.com/0xkbot/Analyst_2.0.git
-cd Analyst_2.0
+git clone https://github.com/0xkbot/jinni.git
+cd jinni
 ```
 
 准备好上述 IDA 安装与用户配置后，安装 Python 依赖并构建前端。构建机器需要已安装 Node.js 和 npm。
@@ -86,21 +86,21 @@ sudo /usr/sbin/apparmor_parser --replace /etc/apparmor.d/bwrap-userns-restrict
 准备机器与目标机均使用 Ubuntu 24.04 x86_64。准备机器上需要完整的运行组件、IDA 安装，以及服务账号 `~/.idapro/` 下的注册表和许可证。
 
 ```bash
-bash deploy/pack.sh /tmp/analyst-2.tar
+bash deploy/pack.sh /tmp/jinni.tar
 ```
 
 脚本构建前端，并将源码、前端产物与运行组件打入 `project/`；将当前账号的 IDA 注册表和许可证放入包内的 `idapro/`，包根另附 `install.sh`。部署包包含个人许可证，应直接传给自己的目标机器。
 
 ### 目标机器
 
-以运行服务的普通用户操作，该账号需要 sudo 权限。先安装“源码安装”中列出的宿主 apt 依赖，再将部署包放到目标机，例如 `$HOME/analyst-2.tar`。
+以运行服务的普通用户操作，该账号需要 sudo 权限。先安装“源码安装”中列出的宿主 apt 依赖，再将部署包放到目标机，例如 `$HOME/jinni.tar`。
 
 ```bash
 cd "$HOME"
-tar -xf analyst-2.tar install.sh
-bash install.sh "$HOME/analyst-2.tar" "$HOME/analyst-2" "$HOME/analyst-data" 0.0.0.0 8080
+tar -xf jinni.tar install.sh
+bash install.sh "$HOME/jinni.tar" "$HOME/jinni" "$HOME/jinni-data" 0.0.0.0 8080
 sudo loginctl enable-linger "$USER"
-systemctl --user enable --now analyst-2.service
+systemctl --user enable --now jinni.service
 ```
 
 项目根使用空目录。安装脚本解包、安装 Python 依赖和 IDA Python 绑定，加载 AppArmor 策略，并生成 user-systemd 单元。账号信息会显示在安装输出中，首次登录后修改口令；已有同名账号的口令保持原值。
@@ -110,10 +110,10 @@ systemctl --user enable --now analyst-2.service
 ## 服务与账号管理
 
 ```bash
-systemctl --user status analyst-2.service
-systemctl --user restart analyst-2.service
-systemctl --user stop analyst-2.service
-journalctl --user -u analyst-2.service -n 100 --no-pager
+systemctl --user status jinni.service
+systemctl --user restart jinni.service
+systemctl --user stop jinni.service
+journalctl --user -u jinni.service -n 100 --no-pager
 ```
 
 账号命令使用与服务相同的数据根：
@@ -132,12 +132,12 @@ journalctl --user -u analyst-2.service -n 100 --no-pager
 | `--host`、`--port` | 监听地址与端口，默认 `0.0.0.0:8080` |
 | `--max-concurrent-analyses` | 同时运行的分析任务数，默认 5 |
 
-systemd 单元位于 `~/.config/systemd/user/analyst-2.service`，使用普通用户、`UMask=0077`，整棵服务进程树的内存上限为 80%、任务数上限为 4096。修改单元参数后执行 `systemctl --user daemon-reload`，再重启服务。
+systemd 单元位于 `~/.config/systemd/user/jinni.service`，使用普通用户、`UMask=0077`，整棵服务进程树的内存上限为 80%、任务数上限为 4096。修改单元参数后执行 `systemctl --user daemon-reload`，再重启服务。
 
 ## 更新与运行问题
 
-部署更新继续使用原服务账号和数据根，将新包安装到新的空项目目录。安装脚本会更新 systemd 单元中的项目路径，完成后重启 `analyst-2.service`。数据根中的 `analyst.sqlite3`、`analyses/` 与 `logs/` 分别保存数据库、分析材料和系统日志，迁移部署时一起保留。
+部署更新继续使用原服务账号和数据根，将新包安装到新的空项目目录。安装脚本会更新 systemd 单元中的项目路径，完成后重启 `jinni.service`。数据根中的 `analyst.sqlite3`、`analyses/` 与 `logs/` 分别保存数据库、分析材料和系统日志，迁移部署时一起保留。
 
 启动时缺少外部工具、签名资源或 IDA Python 绑定，服务会以状态码 3 退出。查看 `<data-root>/logs/` 当日 JSONL 日志中的具体缺项；systemd 日志可查看解释器和进程启动错误。IDA 的许可证与 EULA 问题由 IDA worker 返回，使用运行服务的账号处理其 `~/.idapro/` 配置。
 
-样本与分析归档保存在部署机器上；调查所需的材料和工具结果会发送到所配置的模型服务。使用问题可提交到 [GitHub Issues](https://github.com/0xkbot/Analyst_2.0/issues)。
+样本与分析归档保存在部署机器上；调查所需的材料和工具结果会发送到所配置的模型服务。使用问题可提交到 [GitHub Issues](https://github.com/0xkbot/jinni/issues)。

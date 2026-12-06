@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme/banner.svg" alt="Analyst 2.0 · 本地 AI 恶意样本分析框架" width="100%">
+<img src="assets/readme/banner.svg" alt="jinni · 本地 AI 恶意样本分析框架" width="100%">
 
 <p><strong>面向恶意样本研判与逆向调查的本地 AI 分析框架</strong></p>
 <p>自动解析与解包 · 工具驱动的逆向调查 · 文件与载荷关系追踪 · 报告与威胁情报输出</p>
@@ -14,13 +14,13 @@
 
 ## 项目介绍
 
-**Analyst 2.0** 将文件解析、解包、反编译与大模型调查整合到同一个分析工作区。上传样本后，框架先用确定性工具取得文件结构、代码和派生材料，再由大模型调用 IDA、Windows 代码仿真、脚本及各领域工具调查行为，汇总风险判定、分析报告、MITRE ATT&CK 技术与 IOC。
+**jinni** 将文件解析、解包、反编译与大模型调查整合到同一个分析工作区。上传样本后，框架先用确定性工具取得文件结构、代码和派生材料，再由大模型调用 IDA、Windows 代码仿真、脚本及各领域工具调查行为，汇总风险判定、分析报告、MITRE ATT&CK 技术与 IOC。
 
 面对压缩包中的程序、文档内嵌对象或多阶段载荷，框架记录**原始样本 → 解包与转换产物 → 后续派生对象**之间的关系，并结合各对象的调查结果形成整体结论。你可以从报告回到文件关系、模型交换和工具调用，继续追踪某段代码、某个指标或某份材料的来源。
 
 项目适用于可疑文件研判、恶意代码逆向辅助和多文件攻击链梳理，由个人维护，部署在本地或自有服务器，通过浏览器使用。
 
-[**开始使用 →**](#开始使用) · [部署说明](OPS.md) · [问题反馈](https://github.com/0xkbot/Analyst_2.0/issues)
+[**开始使用 →**](#开始使用) · [部署说明](OPS.md) · [问题反馈](https://github.com/0xkbot/jinni/issues)
 
 [![分析结果：主报告与 MITRE ATT&CK、IOC 并排展示](assets/readme/screenshots/analysis-result.png)](assets/readme/screenshots/analysis-result.png)
 
@@ -115,8 +115,8 @@ flowchart LR
 ### 安装与启动
 
 ```bash
-git clone https://github.com/0xkbot/Analyst_2.0.git
-cd Analyst_2.0
+git clone https://github.com/0xkbot/jinni.git
+cd jinni
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -e .
 .venv/bin/python -m pip install runtime-deps/tools/ida/idalib/python/idapro-*.whl
@@ -143,4 +143,4 @@ npm --prefix src/analyst/frontend run build
 | 入口 | 内容 |
 |---|---|
 | [部署说明](OPS.md) | 环境准备、外部工具与运行资产配置、安装与服务管理。 |
-| [问题反馈](https://github.com/0xkbot/Analyst_2.0/issues) | 反馈使用问题、格式处理缺口与功能建议。 |
+| [问题反馈](https://github.com/0xkbot/jinni/issues) | 反馈使用问题、格式处理缺口与功能建议。 |

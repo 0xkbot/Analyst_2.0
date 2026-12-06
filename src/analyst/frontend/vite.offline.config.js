@@ -11,7 +11,7 @@ export default defineConfig({
     lib: {
       entry: "src/offline.js",
       formats: ["iife"],
-      name: "AnalystOffline",
+      name: "jinniOffline",
       fileName: () => "offline.js",
       cssFileName: "offline",
     },

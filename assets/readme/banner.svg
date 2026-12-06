@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
-  <title id="title">Analyst 2.0</title>
+  <title id="title">jinni</title>
   <desc id="desc">本地 AI 恶意样本分析框架</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
@@ -20,7 +20,7 @@
   <rect x="64" y="83" width="108" height="108" rx="28" fill="url(#brand)"/>
   <path d="M118 106 145 116v22c0 19-11 31-27 39-16-8-27-20-27-39v-22Z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
   <path d="m106 139 8 8 17-19" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="207" y="137" fill="#f8fafc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="62" font-weight="700" letter-spacing="-2">Analyst 2.0</text>
+  <text x="207" y="137" fill="#f8fafc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="62" font-weight="700" letter-spacing="-2">jinni</text>
   <text x="210" y="181" fill="#a5b4fc" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25">本地 AI 恶意样本分析框架</text>
   <g fill="none" stroke="#818cf8" stroke-width="1.5" stroke-opacity=".35">
     <path d="m865 140 95-63 100 63-100 63Z"/>
